@@ -1,0 +1,5 @@
+hsa:4988	path:hsa04080
+hsa:4988	path:hsa04081
+hsa:4988	path:hsa04082
+hsa:4988	path:hsa04915
+hsa:4988	path:hsa05032

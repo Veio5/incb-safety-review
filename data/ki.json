@@ -1,0 +1,17 @@
+{
+  "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?molecule_chembl_id=CHEMBL651&target_chembl_id=CHEMBL233&standard_type=Ki&limit=100",
+  "total": 1,
+  "rows": [
+    {
+      "activity_id": 24411913,
+      "assay_chembl_id": "CHEMBL5046487",
+      "document_chembl_id": "CHEMBL5046218",
+      "standard_value": "13.0",
+      "standard_relation": "=",
+      "standard_units": "nM",
+      "assay_description": "Displacement of [3H]DAMGO from human mu opioid receptor expressed in HEK293 cell membrane incubated for 60 mins by radioligand binding assay",
+      "data_validity_comment": null,
+      "potential_duplicate": 0
+    }
+  ]
+}

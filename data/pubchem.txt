@@ -1,0 +1,16 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 4095,
+        "MolecularFormula": "C21H27NO",
+        "InChIKey": "USSIQXCVUWKGNF-UHFFFAOYSA-N"
+      },
+      {
+        "CID": 3016,
+        "MolecularFormula": "C16H13ClN2O",
+        "InChIKey": "AAOVKJBEBIDNHE-UHFFFAOYSA-N"
+      }
+    ]
+  }
+}

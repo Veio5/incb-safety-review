@@ -1,0 +1,20 @@
+{
+  "model": "solar-pro4-260806",
+  "created": 1797512190,
+  "usage": {
+    "prompt_tokens": 1945,
+    "completion_tokens": 304,
+    "total_tokens": 2249,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "id": "4854db20-08d9-4d7a-abfd-96e1e8eea5fe"
+}

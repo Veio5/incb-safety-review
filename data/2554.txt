@@ -1,0 +1,9 @@
+hsa:2554	path:hsa04080
+hsa:2554	path:hsa04082
+hsa:2554	path:hsa04519
+hsa:2554	path:hsa04723
+hsa:2554	path:hsa04727
+hsa:2554	path:hsa04742
+hsa:2554	path:hsa04900
+hsa:2554	path:hsa05032
+hsa:2554	path:hsa05033

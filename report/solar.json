@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Methadone, diazepam and impaired alertness",
+    "lead": "We selected methadone and diazepam because controlled patient data, a mental health comorbidity context, and separate pharmacokinetic data make impaired alertness during opioid use disorder care worth reviewing directly [S1].",
+    "body": "The pair appears in INCB Yellow 65 and Green 36 with confirmed PubChem identifiers. Methadone carries unspecified stereochemistry, so we treat it as a single agent for this review. Diazepam sits alongside methadone in maintenance settings where alertness matters for work and driving. The selection rests on direct controlled evidence rather than a ranking exercise, and on the relevance of mental disorders to prescribing. Pharmacokinetic data exist separately for each drug, which lets us compare metabolism later without mixing mechanisms [S1].",
+    "limit": "The selection does not rank danger or recommend a course of action, and unspecified methadone stereochemistry limits exactness about which form is intended [S1]."
+  },
+  {
+    "title": "From chemical identity to human receptors",
+    "lead": "PubChem keys match the course workbook, but the INCB PDFs never list CIDs, so chemical identity comes from the crosswalk rather than the original reports [S1].",
+    "body": "Methadone maps to CID 4095 and diazepam to CID 3016, with PubChem keys matching the workbook. The assay evidence is not interchangeable. Methadone binding uses a single HEK293 membrane displacement assay for human OPRM1 with a reported Ki of 13 nanomoles [S2]. Diazepam appears in a PDB structure of a human GABA-A receptor complex containing GABRA1 [S2]. One measurement is a binding number, the other is a structural snapshot, so we do not compare affinity values. A shared endpoint such as impaired alertness could arise through separate receptor systems, but pathway overlap cannot quantify synergy [S3].",
+    "limit": "Binding and structure measure different things, and the reviewed evidence does not support an affinity comparison or a quantitative convergence claim [S2] [S3]."
+  },
+  {
+    "title": "Receptor and enzyme pairs compared",
+    "lead": "KEGG Jaccard peaks for the enzyme pair at 0.300, above the receptor pair at 0.273, while four mixed pairs show zero pathway overlap [S3].",
+    "body": "The four-protein set yields six pairs (4 choose 2). At threshold 0.4, STRING returns four edges: OPRM1-GABRA1, OPRM1-CYP2B6, OPRM1-CYP2C19, and CYP2B6-CYP2C19. The receptor pair shares three KEGG pathways across an eleven-pathway union, so Jaccard equals 3/11 or 0.273. The enzyme pair shares three pathways across a ten-pathway union, so Jaccard equals 3/10 or 0.300. Four mixed pairs share zero KEGG pathways. Two mixed pairs score 0.491 and 0.436; two are absent at 0.4.",
+    "limit": "Threshold 0.7 removes the receptor edge because its score 0.401 falls below 0.7, while the enzyme edge 0.929 remains. STRING does not prove physical binding, and pathway overlap cannot quantify synergy [S3]. A direct Reactome lookup returned 404, recovered via UniProt annotations."
+  },
+  {
+    "title": "Crossover sedation and cohort mortality",
+    "lead": "A small blinded crossover trial found greater sedation, while a Scottish cohort found higher all-cause mortality with coprescription.",
+    "body": "Lintzeris 2006 randomized diazepam versus placebo within stable methadone and buprenorphine maintenance outpatients, eight patients per group [S4]. Diazepam produced greater subjective sedation in both groups and larger peak performance effects in the methadone group, with minimal physiological changes. The maintenance group was not randomized and there was no monotherapy factorial baseline. In a Scottish cohort, methadone with any prescribed benzodiazepine showed higher all-cause mortality than methadone alone, hazard ratio 1.41 with 95% confidence interval 1.32 to 1.50, and longer retention overall [S5]. Residual confounding remains. Cohort mortality and short-term sedation are different outcomes, neither opposite nor contradictory. ClinicalTrials.gov NCT04622995 is completed with no posted results in the snapshot of 2026-12-17 [S8].",
+    "limit": "The crossover sample was small and excluded major comorbidity and concurrent benzodiazepine dependence. The cohort estimate is observational and cannot separate indication from drug effect. The FDA methadone label warns of risk but cautions against categorical denial of opioid use disorder treatment."
+  },
+  {
+    "title": "Mental disorders and the anxiety confounder question",
+    "lead": "Depression prevalence is 36.1% and anxiety prevalence is 29.1%, a difference of 7.0 percentage points, with overlapping confidence intervals, so the difference is not tested here [S6].",
+    "body": "The meta-analysis in opioid use disorder reports current prevalence with confidence intervals, and that file includes no prescribing or interaction data [S6]. Depression sits at 36.1% with a 95% confidence interval of 32.4 to 39.7, and anxiety sits at 29.1% with a 95% confidence interval of 24.0 to 33.3. The intervals overlap, which means overlap does not test differences and does not imply indication bias on its own. Anxiety is a potential confounder for coprescription outcomes only, not for prevalence, because it could affect both prescription and outcome. A stratified follow-up comparing exposed and unexposed patients within anxiety strata would separate indication from exposure effects [S6].",
+    "limit": "Prevalence intervals overlap, the difference is not statistically tested here, and anxiety matters as a possible confounder for outcomes rather than as proof of bias in these prevalence figures [S6]."
+  },
+  {
+    "title": "Metabolic variation and what synergy data still miss",
+    "lead": "CYP2C19 poor metabolizers show almost twice the diazepam normalized AUC of normal or rapid metabolizers, while reduced CYP2B6 function affects S more than R methadone, but neither source predicts individual adverse events [S7].",
+    "body": "In thirty healthy volunteers, diazepam normalized AUC was almost twice as high in CYP2C19 poor metabolizers versus normal or rapid metabolizers, and 1.46 times higher versus intermediate metabolizers [S7]. Reduced CYP2B6 function affects S more than R methadone exposure, and CPIC does not support a genotype-based prescribing change for methadone [S7]. The available trial data lack matched single-agent effects and a prespecified additive expectation, so we cannot describe a statistical interaction as established. Combined cases appear without a controlled single-agent baseline, which limits any synergy claim. CYP2C19 and CYP2B6 vary together, but the reviewed evidence does not bridge metabolism to impaired alertness in patients [S7].",
+    "limit": "Normalized exposure ratios show metabolic variation, yet the evidence lacks a prespecified additive expectation and individual adverse event prediction, so synergy is not established from these data [S7]."
+  }
+]

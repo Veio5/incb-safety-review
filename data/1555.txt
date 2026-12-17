@@ -1,0 +1,7 @@
+hsa:1555	path:hsa00590
+hsa:1555	path:hsa00830
+hsa:1555	path:hsa00980
+hsa:1555	path:hsa00982
+hsa:1555	path:hsa01100
+hsa:1555	path:hsa05207
+hsa:1555	path:hsa05417

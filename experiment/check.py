@@ -1,0 +1,13 @@
+import csv,json
+from pathlib import Path
+read=lambda f:json.loads(Path(f).read_text(encoding='utf8'))
+rows=list(csv.reader(open('experiment/results.csv')))[1:]
+assert len(rows)==6 and [r[4] for r in rows]==['0.273','0.0','0.0','0.0','0.0','0.3']
+assert [sum(float(e['score'])>=cut for e in read('data/string.txt')) for cut in [.4,.7]]==[4,1]
+assert read('data/nct.json')['hasResults']==False
+assert read('data/ki.json')['rows'][0]['standard_value']=='13.0'
+a=read('report/solar.json')
+for i,terms in [(2,['0.273','0.300','0.401','0.929']),(3,['1.41','1.32','1.50']),(4,['36.1','29.1']),(5,['CYP2C19','CYP2B6'])]:
+ assert all(t in str(a[i]) for t in terms)
+assert len(a)==6 and Path('report/SafetyReview.pdf').stat().st_size>10000
+print('PASS')

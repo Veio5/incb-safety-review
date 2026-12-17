@@ -1,0 +1,6 @@
+{"studies":[
+{"protocolSection":{"identificationModule":{"nctId":"NCT01675648","briefTitle":"Lofexidine for Inpatient Opiate Detox in Singapore"}}},
+{"protocolSection":{"identificationModule":{"nctId":"NCT02033707","briefTitle":"Effects of Hallucinogens and Other Drugs on Mood and Performance"}}},
+{"protocolSection":{"identificationModule":{"nctId":"NCT04622995","briefTitle":"Benzodiazepines in Opiate Replacement Therapy"}}},
+{"protocolSection":{"identificationModule":{"nctId":"NCT07561827","briefTitle":"The Effect of Erector Spinae Plane Block (ESPB) on Pediatric Pain Management Following Posterior Spinal Fusion (PSF) Surgery"}}}
+]}

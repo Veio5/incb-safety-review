@@ -1,0 +1,18 @@
+{
+  "pubchem": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/4095,3016/property/InChIKey,MolecularFormula/JSON",
+  "trial": "https://clinicaltrials.gov/api/v2/studies?query.term=methadone%20AND%20diazepam&fields=NCTId,BriefTitle&pageSize=15",
+  "pdb": "https://data.rcsb.org/rest/v1/core/entry/6HUP",
+  "string": "https://string-db.org/api/json/network?identifiers=OPRM1%0dGABRA1%0dCYP2B6%0dCYP2C19&species=9606&required_score=400",
+  "P35372": "https://rest.uniprot.org/uniprotkb/P35372.json",
+  "4988": "https://rest.kegg.jp/link/pathway/hsa:4988",
+  "rP35372": "https://reactome.org/ContentService/data/pathways/low/entity/P35372?species=9606",
+  "P14867": "https://rest.uniprot.org/uniprotkb/P14867.json",
+  "2554": "https://rest.kegg.jp/link/pathway/hsa:2554",
+  "rP14867": "https://reactome.org/ContentService/data/pathways/low/entity/P14867?species=9606",
+  "P20813": "https://rest.uniprot.org/uniprotkb/P20813.json",
+  "1555": "https://rest.kegg.jp/link/pathway/hsa:1555",
+  "rP20813": "https://reactome.org/ContentService/data/pathways/low/entity/P20813?species=9606",
+  "P33261": "https://rest.uniprot.org/uniprotkb/P33261.json",
+  "1557": "https://rest.kegg.jp/link/pathway/hsa:1557",
+  "rP33261": "https://reactome.org/ContentService/data/pathways/low/entity/P33261?species=9606"
+}
