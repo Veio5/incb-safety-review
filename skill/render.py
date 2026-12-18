@@ -107,5 +107,5 @@ for j,(k,t) in enumerate([
 ('S9   GEO','GSE76700, GPL20775. GSM2035906 through GSM2035923. Gene-level Mouse Transcriptome Array. PMID 28596835.'),
 ('S10   Expression Atlas','E-MTAB-5214, GTEx. Gene TPM file and assay-group configuration. Groups g14, g25, g6 and g27.'),
 ('S11   LINCS','Broad L1000 signature metadata. GEO GSE92742 and GSE70138 (2017-03-06 file). Exact-name screen, 18 December 2026.')]):
- y=.831-j*.069;txt(.075,y,k,11,teal,True);txt(.075,y-.021,t,9,navy,False,103)
+ y=.831-j*.069;txt(.075,y,k,11,teal,True);txt(.075,y-.021,t,9,navy,False,94)
 finish();pdf.close()
