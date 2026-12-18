@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Methadone, diazepam and impaired alertness",
+    "lead": "Controlled evidence shows greater sedation with diazepam during methadone maintenance, without established synergy.",
+    "body": "Lintzeris 2006 [S4] reported greater subjective sedation and larger peak performance effects in methadone patients after diazepam versus placebo, with minimal physiological changes. A Scottish cohort found all-cause mortality HR 1.41 (95% CI 1.32-1.50) for methadone with any prescribed benzodiazepine versus methadone alone [S5]. The FDA methadone label warns of risk but cautions against categorical denial of opioid use disorder treatment [S5]. No monotherapy factorial baseline exists.",
+    "limit": "These data describe group-level signals and do not establish synergistic pharmacodynamic interaction."
+  },
+  {
+    "title": "Crosswalk and binding experiment versus structure",
+    "lead": "INCB identifiers map to PubChem CIDs; binding and structure are different measurements without affinity ranking.",
+    "body": "INCB Yellow 65 p5 NM 002 I methadone CID 4095 and Green 36 p10 PD 006 IV diazepam CID 3016 match workbook PubChem keys [S1]. ChEMBL651 to CHEMBL233 human OPRM1 binding Ki = 13 nM from a single HEK293 membrane displacement assay CHEMBL5046487 [S2]. PDB 6HUP shows diazepam bound to a human GABA-A receptor complex containing GABRA1 [S2]. Different measurements preclude affinity comparison.",
+    "limit": "No ranking of relative affinity is supported by these distinct assay and structure sources."
+  },
+  {
+    "title": "Pathway overlap across six human pairs",
+    "lead": "KEGG Jaccard is 0.273 for receptor and 0.300 for enzyme pairs; STRING retains four links at 0.4 and one at 0.7.",
+    "body": "Six human UniProt GeneID pairs join to KEGG and UniProt Reactome references with STRING functional scores [S3]. KEGG Jaccard shared/union is 3/11 = 0.273 for OPRM1,GABRA1 and 3/10 = 0.300 for CYP2B6,CYP2C19 [S3]. STRING retains four links at 0.4 and one at 0.7 [S3]. Reactome recovery used UniProt annotations after an HTTP 404 [S3].",
+    "limit": "Pathway overlap cannot quantify synergy and convergence on impaired alertness remains a hypothesis."
+  },
+  {
+    "title": "Trial, cohort and registry contrasts",
+    "lead": "Trial and cohort evidence differ in design; registry endpoint recovery required UniProt annotations after HTTP 404.",
+    "body": "Lintzeris 2006 [S4] was a blinded randomized crossover within maintenance groups, with 8 methadone and 8 buprenorphine stable outpatients without major comorbidity or concurrent benzodiazepine dependence, comparing diazepam versus placebo over six hours. Best 2024 [S5] Table 3 Scottish cohort reported HR 1.41 (95% CI 1.32-1.50) for methadone with any prescribed benzodiazepine versus methadone alone, with longer retention overall and residual confounding. NCT04622995 [S8] had no posted results in snapshot; Reactome endpoint 404 was recovered via UniProt annotations.",
+    "limit": "Maintenance group was not randomized and no monotherapy factorial baseline exists."
+  },
+  {
+    "title": "Opioid use disorder psychiatric comorbidity",
+    "lead": "Depression prevalence is 36.1% and anxiety 29.1%; anxiety may confound indication and warrants within-strata comparison.",
+    "body": "Meta-analysis in opioid use disorder reported current prevalence percent with 95% CI: depression 36.1% (32.4-39.7), anxiety 29.1% (24.0-33.3), ADHD 20.9% (15.7-26.2), PTSD 18.1% (15.4-20.9), bipolar disorder 8.7% (6.7-10.7) [S6]. No prescribing or interaction data are included [S6]. Anxiety could confound indication, so a comparison within anxiety strata is proposed.",
+    "limit": "Prevalence estimates do not include prescribing or interaction data."
+  },
+  {
+    "title": "Individual differences in diazepam and methadone exposure",
+    "lead": "CYP2C19 poor metabolizers show almost twice normalized diazepam AUC; CYP2B6 affects methadone enantiomer exposure without prescribing change.",
+    "body": "In 30 healthy volunteers, diazepam normalized AUC was almost twice in CYP2C19 poor versus normal or rapid metabolizers, and 1.46 times versus intermediate [S7]. CPIC 2024 reported reduced CYP2B6 function affects S more than R methadone exposure, with no genotype-based prescribing change supported [S7]. No individual adverse event prediction is supported.",
+    "limit": "These pharmacokinetic differences do not support individual risk prediction."
+  },
+  {
+    "title": "Mouse chronic diazepam array signals",
+    "lead": "Mouse arrays report signal differences without fold change; cortical Gabra1 difference is -0.2005 with two-sided exact permutation p = 0.10.",
+    "body": "GSE76700 GPL20775 compared mouse chronic diazepam versus vehicle with three per group per region [S9]. Mouse arrays report signal differences, not fold change [S9]. Cortical Gabra1 treated minus vehicle is -0.2005 with two-sided exact permutation p = 0.10 and 20 possible assignments per contrast [S9]. No significant result is claimed; equivalence is not asserted.",
+    "limit": "Small group sizes and permutation limits mean no significant result and no equivalence claim."
+  },
+  {
+    "title": "Human baseline expression across tissues",
+    "lead": "Baseline median TPM shows cortical GABRA1 45 and liver CYP2B6 95; tissue context cannot infer treatment response or protein activity.",
+    "body": "Expression Atlas E-MTAB-5214 reports human baseline median TPM from four selected tissues among 53 groups [S10]. Cortical GABRA1 is 45 and liver CYP2B6 is 95 [S10]. Rounded zero values are inconclusive [S10]. Tissue context cannot infer treatment response or protein activity.",
+    "limit": "Baseline expression cannot infer treatment response or protein activity."
+  },
+  {
+    "title": "LINCS signature records for diazepam and methadone",
+    "lead": "LINCS metadata show 19 and 42 diazepam signature records in GSE92742 and GSE70138 and zero exact methadone matches in both.",
+    "body": "LINCS GSE92742 screened 205034 records with 19 diazepam and 0 methadone exact matches across 8 cells; GSE70138 screened 107404 records with 42 diazepam and 0 methadone exact matches across 7 cells [S11]. Exact case-insensitive pert_iname within trt_cp was used [S11]. Metadata only are reported; no response magnitude is available.",
+    "limit": "Metadata only; absence of exact methadone matches does not infer lack of biological effects."
+  }
+]
