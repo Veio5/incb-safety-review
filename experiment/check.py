@@ -50,3 +50,33 @@ assert len(matched)==6 and len(other)==14
 assert round(st.median(matched),4)==z['median_r']
 assert round(st.median(other),4)==z['mismatch_median_r']
 print('PASS: independent L1000 correlations')
+# Reproduce previous false negatives in memory, never modify the report.
+from pypdf import PdfReader
+from decimal import Decimal
+import re
+for index,field,corrupt in [(5,'lead','HR 11.41'),(11,'lead','Median r was 0.9992.'),(13,'limit','Synergy remains unproven but is proven.'),(7,'limit','concentration?time')]:
+ test=dict(a[index-1]);test[field]=corrupt
+ assert issues(index,test),(index,field)
+for field in ('lead','body','limit','title'):
+ assert issues(5,dict(a[4],**{field:'HR 11.41'}))
+assert not issues(5,dict(a[4],limit='The cohort reported HR 1.410.'))
+print('PASS: corrupted values, contradiction, encoding and numeric formatting tests')
+projection=load('experiment/projection.json')
+for db in ('kegg','reactome'):
+ groups=[set(genes[r['receptor']][db])|set(genes[r['enzyme']][db]) for r in csv.DictReader(open('data/panel.csv'))]
+ assert set.intersection(*groups)==set(projection['shared'][db]['ids'])
+ assert len(set.union(*groups))==projection['shared'][db]['union']
+assert len({x['signature'] for x in meta}&{r['sig_id'] for r in csv.DictReader(open('data/lincs.csv'))})==z['overlap_old_ids']
+def norm(s):return ''.join(s.lower().split()).replace('\u2013','-').replace('\u2212','-').replace('\u2019',"'")
+pdf=PdfReader('report/SafetyReview.pdf')
+assert len(pdf.pages)==14
+text=[norm(page.extract_text()) for page in pdf.pages]
+for i,page in enumerate(text):
+ assert 'concentration?time' not in page and '\ufffd' not in page
+ if i<13:
+  for k,v in a[i].items():assert norm(v) in page,(i+1,k)
+cohort=load('data/cohort.json')
+assert norm('HR %.2f (%.2f-%.2f)'%(cohort['HR'],cohort['low'],cohort['high'])) in text[4]
+for i,values in {2:[str(v) for v in scores.values()],3:[*projection['shared']['kegg']['ids'],'6/21','2/15'],5:[r['estimate']+'%' for r in csv.DictReader(open('data/prevalence.csv'))],6:['concentration-time','rs3745274'],7:[f'{v[4]:+.4f}' for v in load('experiment/context.json')['mouse']],9:[f"{z['overlap_old_ids']} of {z['profiles']}"],10:[str(z['median_r']),str(z['mismatch_median_r'])],12:['Reactome','STRING','LINCS']}.items():
+ for v in values:assert norm(v) in text[i],(i+1,v)
+print('PASS: all PDF prose, 14 pages, selected chart and table values, shared nodes and overlap')

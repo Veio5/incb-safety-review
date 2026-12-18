@@ -1,48 +1,57 @@
-import json,csv,re
+import re,json,csv
+from decimal import Decimal
 from pathlib import Path
 def load(f):return json.loads(Path(f).read_text(encoding='utf8'))
-def constraints():
- audit=load('experiment/audit.json')
- mixed=[x for x in audit['mixed'] if isinstance(x[-1],float)]
- lo,hi=sorted(audit['retained'],key=float)
- names=[' with '.join(x[:2]) for x in mixed]
- only=audit['retained'][hi]
- assert len(only)==1 and len(names)==2
- return [f'At {lo}, STRING retains {names[0]} and {names[1]}.',f'At {hi}, only the enzyme pair remains.']
 def issues(i,p):
- s=' '.join(p.values()).lower().replace('?','-')
  errors=[]
- def require(test,msg):
-  if not test:errors.append(msg)
- require(set(p)=={'title','lead','body','limit'},'keys')
- require(len(p['body'].split())<=100,'shorten body')
- require(len(p['limit'].split())<=36,'shorten limit')
- if i==1:require('sedation' in s and 'methadone' in s and 'diazepam' in s,'name drugs and outcome')
- if i==2:require('crystal' not in s and '6hup' in s,'identify cryo-EM complex 6HUP')
- if i==3:
-  require(p['body'].startswith(' '.join(constraints())), 'use exact opening from computed threshold audit')
-  require('below' not in s and 'stricter' not in s,'avoid redundant threshold claims')
- if i==4:require('seizure' in s and 'jaccard' in s,'address seizure exclusion and Jaccard')
- if i==5:require(all(t in s for t in ['1.41','1.32','1.5','benzodiazepine','confound']),'include cohort interval and confounding')
- if i==6:require('anxiety' in s and 'oprm1' in s and '[s15]' in s,'cite CTD and OPRM1 evidence')
- if i==7:require('cyp2c19' in s and 'cyp2b6' in s and 'cpic' in s,'compare both genes and CPIC')
- if i==8:
-  r=load('experiment/context.json')['mouse'][3]
-  require(str(r[4]) in s and str(r[5]) in s,'report signed difference and p')
- if i==9:require('liver' in s and 'absent' not in s,'discuss liver and avoid claims of absence')
- if i==10:require('no exact methadone' in s and 'two signatures' not in s,'use releases not two signatures')
- if i==11:
-  z=load('experiment/l1000.json')
-  require(all(str(z[k]) in s for k in ('landmarks','median_r','mismatch_median_r')) and 'inferred' in s,'report exact median_r, mismatch_median_r, landmark count and inferred status')
- if i==12:require('preston' in s and 'pupil' in s and 'additiv' in s and 'sedation' in s,'include Preston pupil results versus sedation additivity')
- if i in [12,13]:require(not any(x in s for x in ['missing single','no single-agent','lack of single','no single drug','no monotherapy']),'acknowledge single conditions in Preston')
- if i==13:require('greater sedation' in s and 'synergy remains unproven' in s,'state both conclusion phrases')
- if i==1:require('two named drugs' not in s,'describe the clinical question without filler')
- if i==2:require('crosswalk links compounds to uniprot' not in s,'separate the chemical crosswalk from protein evidence')
- if i==4:require('gene sets' not in s and 'pathway' in s,'Jaccard compares sets of pathway identifiers per protein')
- if i==5:require(p['lead'].lower() not in p['body'].lower(),'do not repeat lead verbatim')
- if i==13:require('placebo' in s and 'single-agent comparisons' not in p['lead'].lower(),'describe diazepam vs placebo during maintenance')
- if i==2:require('to proteins' not in s and 'cryo' in s,'Use separate sentences. The crosswalk identifies compounds only. PDB 6HUP is cryo-EM. ChEMBL is a separate assay source.')
- if i==13:require('this single-agent comparison' not in s and 'prevention-oriented implication:' not in s,'call the crossover an add-on comparison, and explain how FDA preserves treatment access')
- if i==2:require('distinguish assay' not in s and 'different measurements.' not in s,'rewrite notes in fluent academic English')
+ def require(ok,msg):
+  if not ok:errors.append(msg)
+ if set(p)!=set(('title','lead','body','limit')) or not all(isinstance(v,str) and v.strip() for v in p.values()):return ['Use the four specified nonempty fields.']
+ s=' '.join(p.values()).lower().replace('\u2212','-')
+ require(len(p['body'].split())<=96 and len(p['lead'])<=195 and len(p['limit'])<=210 and len(p['title'])<=61,'Shorten the paragraph and headings.')
+ require(p['lead'].lower().strip('. ') not in p['body'].lower(),'Do not repeat the lead.')
+ require('concentration?time' not in s and '\ufffd' not in s,'Remove corrupt characters.')
+ require(not re.search(r'\b(?:proven|confirmed|established|demonstrated) synergy|\bsynergy (?:is |was |has been )?(?:proven|confirmed|established|demonstrated)|\bis proven\b|\bproves? synergy',s),'Avoid contradictory assertions about synergy.')
+ cohort=load('data/cohort.json')
+ z=load('experiment/l1000.json')
+ allowed={1:[],2:[13],3:[.4,.7],4:[.273,.3],5:[cohort[k] for k in ('HR','low','high')],6:[],7:[1.46],8:[v for r in load('experiment/context.json')['mouse'] for v in r[4:]],9:[],10:[],11:[z['median_r'],z['mismatch_median_r']],12:[],13:[]}
+ allowed[6]=[v for row in list(csv.reader(open('data/prevalence.csv')))[1:] for v in row[1:]]
+ allowed[9]=[v for row in load('experiment/context.json')['human'].values() for v in row.values()]
+ for field,value in p.items():
+  clean=value.replace('\u2212','-')
+  for n in re.findall(r'(?<![\w.])-?\d+\.\d+',clean):
+   require(Decimal(n) in {Decimal(str(x)) for x in allowed[i]},'Incorrect decimal in '+field+'. Leave decimals in the chart only.')
+  for n in re.findall(r'(?i)\b(?:HR|hazard ratio)\s*(?:=|of|was|is|:)?\s*(\d+(?:\.\d+)?)',clean):
+   require(i==5 and Decimal(n)==Decimal(str(cohort['HR'])),'Wrong HR value or scope.')
+ if i==1:require(all(t in s for t in ['diazepam','methadone','sedat','placebo']) and not any(t in s for t in ['mortality','either drug','death']),'Use methadone, diazepam, placebo and sedation only.')
+ if i==2:require('cryo' in s and '6hup' in s and 'crystal' not in s,'Mention cryo-EM structure 6HUP.')
+ if i==3:require(all(t in s for t in ['0.4','0.7','cyp2b6','cyp2c19']) and 'other pairs' not in s,'At 0.4 four links remain. At 0.7 only CYP2B6 and CYP2C19 remain.')
+ if i==4:require('seizure' in s and 'jaccard' in s and 'gene sets' not in s,'Jaccard compares pathway IDs. Exclude seizure endpoint.')
+ if i==5:require('benzodiazepine' in s and 'confound' in s and not re.search(r'\b(wide|narrow|broad confidence)\b',s),'State benzodiazepine class and confounding. No interval width judgement.')
+ if i==6:require('anxiety' in s and 'oprm1' in s and 'ctd' in s,'Mention OPRM1, anxiety and CTD.')
+ if i==7:require(all(t in s for t in ['cyp2c19','cyp2b6','cpic']),'Distinguish CYP2C19, CYP2B6 and CPIC.')
+ if i==10:require('methadone' in s and 'overlap' in s,'Mention methadone and identifier overlap.')
+ if i==11:require('inferred' in s and 'diazepam' in s,'Mention inferred genes and diazepam alone.')
+ if i==12:require('preston' in s and 'pupil' in s and 'additiv' in s,'Explain Preston pupil comparison and additivity.')
+ if i==13:
+  require('placebo' in s and 'sedat' in s and 'synerg' in s and re.search('greater|more |higher|increas',s),'Report the direction of sedation versus placebo and address synergy.')
+  require(re.search('unproven|uncertain|unresolved|insufficient|not |cannot|doesn.t|no evidence|didn.t|lack',s),'State what remains uncertain.')
+ if i==3:require('synergy between the retained' not in s,'Avoid clinical claims about enzyme pairs.')
+ if i==5:require('retention benefits' not in s,'Retention is observational.')
+ if i==6:require(('48' in s or 'randomized' in s) and ('ect' in s.split() or 'ect ' in s or 'electroconvulsive' in s or 'depressed' in s),'Mention the randomized anxiety trial and depressed inpatients.')
+ if i==7:require('cyp2c19 exposure' not in s,'The exposure is to diazepam, not CYP2C19.')
+ if i==9:require('absent' not in s,'Do not infer absence from rounding.')
+ if i==10:require('alias' in s or 'synonym' in s,'Mention aliases.')
+ if i==11:require(not re.search(r'mismatched screens|different screens|across nine|across 9|graph supplies',s),'Compare different cells within the same screen.')
+ if i==12:require('showed no supra' not in s,'Distinguish missing evidence from a null result.')
+ if i==13:require(len(p['body'])<445 and len(p['limit'])<130,'Use 45 words for the body and 12 for the limit.')
+ if i==3:require(('four' in s or '4 links' in s) and 'oprm1' not in s and 'gabra1' not in s,'Report four links at 0.4, without listing names, and only CYP2B6 with CYP2C19 at 0.7.')
+ if i==6:require('gabra1' not in s and 'cyp2c19' not in s,'Focus on indication, not molecular annotations.')
+ if i==7:require('times higher' not in s,'Use fold ratio to describe AUC, not times higher.')
+ if i==9:require(not re.search(r'higher .*than|lower .*than',s),'Discuss the baseline tissue pattern without ranking genes.')
+ if i==11:require('one screen' not in s,'Two screens, matching within each screen.')
+ if i==10:require(not re.search(r'\d+ (?:unique )?compounds',s) and 'signature' in s,'Use signature records as the unit, not compounds.')
+ if i==3:require('string' not in p['title'].lower() or 'STRING' in p['title'],'Capitalize STRING in the title.')
+ if i==10:require('17 older' not in s and '17 signature ids from the older' not in s and 'independent experiments contribute' not in s,'The newer matrix is the denominator. Omit numbers in prose.')
+ if i==10:require('because aliases' not in s and 'due to aliases' not in s,'The cause of missing exact matches is unknown. Discuss aliases only as a possible limitation.')
  return errors

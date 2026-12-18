@@ -24,3 +24,15 @@ for a,b,*_ in rows:
  if common:shared[a+' / '+b]={k:maps[k] for k in sorted(common)}
 audit=dict(shared=shared,retained={str(c):[a+' / '+b for (a,b),v in edges.items() if v>=c] for c in [.4,.7]},mixed=[r for r in rows if r[0].startswith(('OPRM','GABRA')) and r[1].startswith('CYP')])
 json.dump(audit,open('experiment/audit.json','w'),indent=2)
+# Projection onto pathway nodes, with a deliberately limited marker panel.
+panel=list(csv.DictReader(open('data/panel.csv')))
+projected={}
+for entry in panel:
+ proteins=[entry['receptor'],entry['enzyme']]
+ projected[entry['drug']]={k:sorted({n for g in proteins for n in genes[g][k]}) for k in ('kegg','reactome')}
+projected['shared']={}
+for space in ('kegg','reactome'):
+ a,b=[set(projected[x['drug']][space]) for x in panel]
+ projected['shared'][space]=dict(ids=sorted(a&b),union=len(a|b))
+projected['receptor_only']=sorted(set.intersection(*(set(genes[x['receptor']]['kegg']) for x in panel)))
+json.dump(projected,open('experiment/projection.json','w'),indent=2)

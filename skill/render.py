@@ -34,12 +34,16 @@ def finish():
  pdf.savefig(f);plt.close(f)
 ctx=json.load(open('experiment/context.json'))
 audit=json.load(open('experiment/audit.json'))
+projection=json.load(open('experiment/projection.json'))
+cohort=json.load(open('data/cohort.json'))
+lincs=json.load(open('experiment/l1000.json'))
+estimate="HR %.2f  (%.2f–%.2f)"%(cohort['HR'],cohort['low'],cohort['high'])
 for page,p in enumerate(pages,1):
  i=[0,2,3,12,4,5,6,7,8,9,13,14,11][page-1]
  name=['OVERVIEW','TARGETS','NETWORK','PATHWAYS','CLINICAL','PSYCHIATRY','VARIATION','GEO','ATLAS','COVERAGE','L1000','INTERACTION','SYNTHESIS'][page-1]
  start(page,f'{page:02}   {name}')
- txt(.075,.908,p['title'],22,navy,True,36)
- txt(.075,.802,p['lead'],12.2,teal,False,76)
+ txt(.075,.908,p['title'],20,navy,True,40)
+ txt(.075,.802,p['lead'],11.6,teal,False,77)
  if i==0:
   ax=f.add_axes([.07,.437,.86,.265]);ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
   def box(x,y,t,c):
@@ -54,7 +58,8 @@ for page,p in enumerate(pages,1):
   txt(.08,.423,'Solid = record linkage       Dashed = contextual comparison or interpretation',9,teal)
  elif i==2:
   table([['INCB source','PubChem','Evidence','Human protein'],['NM 002  /  I  /  p. 5','4095','CHEMBL5046487','OPRM1   P35372'],['PD 006  /  IV  /  p. 10','3016','PDB 6HUP','GABRA1   P14867']], [.09,.315,.49,.71])
-  for j,(n,v) in enumerate(g.items()):txt(.09+.21*j,.492,n+'\n'+v['accession']+'\nGene '+v['gid'],10,teal,True)
+  for j,(n,v) in enumerate(g.items()):txt(.09+.21*j,.504,n+'   '+v['accession']+'\nGene '+v['gid'],9,teal,True)
+  txt(.086,.451,'Marker pairs   /   Methadone: OPRM1 + CYP2B6     |     Diazepam: GABRA1 + CYP2C19',9,navy,True)
  elif i==3:
   for j,cut in enumerate([.4,.7]):
    ax=f.add_axes([.075+.437*j,.553,.41,.129])
@@ -75,10 +80,12 @@ for page,p in enumerate(pages,1):
   lines=[['Protein pair','KEGG ID','Shared map']]
   for pair,m in audit['shared'].items():
    for n,(code,v) in enumerate(m.items()):lines.append([pair if n==0 else '',code,v])
-  table(lines,[.088,.36,.51],.033,sz=9.1)
-  txt(.08,.439,'Jaccard = shared / union      '+ '     '.join(f'{r[0]} / {r[1]}  {r[2]}/{r[3]} = {float(r[4]):.3f}' for r in (rows[1],rows[-1])),8.6,teal,True)
+  table(lines,[.088,.36,.51],.031,sz=9.1)
+  counts=projection['shared']
+  txt(.08,.454,'Across selected drug panels   /   '+ '     '.join(f"{db}  {len(counts[key]['ids'])}/{counts[key]['union']}" for db,key in [('KEGG','kegg'),('Reactome','reactome')])+f"     Receptors alone: {len(projection['receptor_only'])} KEGG maps",9,navy,True)
+  txt(.08,.428,'Jaccard = shared / union      '+ '     '.join(f'{r[0]} / {r[1]}  {r[2]}/{r[3]} = {float(r[4]):.3f}' for r in (rows[1],rows[-1])),8.6,teal,True)
  elif i==4:
-  table([['Source','Comparison','Finding'],['Trial [S4]','Diazepam vs placebo','More reported sedation'],['Cohort [S5]','Any benzodiazepine vs none','HR 1.41  (1.32–1.50)'],['Registry [S8]','NCT04622995','No posted results']], [.09,.29,.67])
+  table([['Source','Comparison','Finding'],['Trial [S4]','Diazepam vs placebo','More reported sedation'],['Cohort [S5]','Any benzodiazepine vs none',estimate],['Registry [S8]','NCT04622995','No posted results']], [.09,.29,.67])
   txt(.08,.461,'Crossover n = 8 per group     |     Cohort: all-cause mortality hazard ratio and 95% CI',9,teal,True)
  elif i==5:
   ax=f.add_axes([.29,.485,.58,.18])
@@ -86,8 +93,8 @@ for page,p in enumerate(pages,1):
    a,b,c=map(float,[v,l,h]);ax.plot([b,c],[j,j],lw=2,color=teal);ax.scatter(a,j,s=48,color=navy,zorder=3);ax.text(c+1,j,v+'%',va='center',fontsize=9);ax.text(-1,j,n,ha='right',va='center')
   ax.set(xlim=(0,49),ylim=(4.6,-.6),yticks=[],xlabel='Current prevalence (%) with 95% confidence intervals   [S6]');ax.spines[:].set_visible(False);ax.grid(axis='x',alpha=.2)
  elif i==6:
-  table([['Endpoint','Population','Evidence'],['Exposure','30 volunteers','CYP2C19 differences [S7]'],['Sedation','15 volunteers','No clear group difference [S14]'],['Dosage','ClinPGx PA450401','rs3745274   /   Level 3 [S14]'],['Guidance','CPIC 2024','No genotype-based change [S7]']], [.09,.29,.56],.045,sz=9.5)
-  txt(.08,.449,'AUC = area under the concentration?time curve. Different samples for exposure and sedation.',9,teal)
+  table([['Endpoint','Study or source','Evidence'],['Exposure','30 volunteers','CYP2C19 and AUC [S7]'],['Sedation','15 volunteers','CYP2C19: inconclusive [S14]'],['CYP2B6 dosage','ClinPGx PA450401','rs3745274   /   Level 3 [S14]'],['CYP2B6 guidance','CPIC 2024','No prescribing change [S7]']], [.09,.29,.56],.045,sz=9.5)
+  txt(.08,.449,'AUC = area under the concentration-time curve. Different samples for exposure and sedation.',9,teal)
  elif i==7:
   ax=f.add_axes([.34,.495,.54,.185])
   for j,(gene,t,c,d,v,pval) in enumerate(ctx['mouse']):
@@ -128,22 +135,29 @@ for page,p in enumerate(pages,1):
   ax.set(yticks=range(6),yticklabels=[lm[k][1] for k in pick],xticks=[0,4,8,12,16],xticklabels=[1,5,9,13,17])
   ax.tick_params(length=0,labelsize=8);ax.spines[:].set_visible(False)
   ax.set_title('MODZ   /   signature index',fontsize=10,weight='bold')
-  txt(.08,.455,'Dashed line = paired median. Heatmap shows the six highest median absolute scores across',9,teal)
-  txt(.08,.438,'17 profiles in source order. Brown = negative, teal = positive. Color scale clipped at ±3.',9,teal)
+  txt(.08,.462,f"Median r: matched {lincs['median_r']} (n = 6, dashed line)    |    different cells {lincs['mismatch_median_r']} (n = 14, reused profiles)",8.7,teal,True)
+  txt(.08,.438,'Top six by median |MODZ|. Brown: negative. Teal: positive. Clipped at ±3. Source order.',9,teal)
  elif i==14:
   table([['Study','Outcome','What the comparison supports'],['Preston 1984','Pupil / opioid ratings','Above either in some tests'],['Preston 1986','Plasma levels','No clear kinetic interaction'],['Lintzeris 2006','Reported sedation','Increase vs placebo on maintenance'],['Lintzeris 2007','Sedation / performance','No additive estimate in abstract']], [.087,.293,.54],.045,sz=9.1)
   txt(.08,.454,'Decision rule   /   Compare the same endpoint against an explicit additive expectation.',9,teal,True)
  elif i==11:
-  for j,(tag,claim,source) in enumerate([('OBSERVED','Greater subjective sedation','Crossover   [S4]'),('ASSOCIATED','Class-level mortality signal','Cohort   [S5]'),('PLAUSIBLE','Convergence on alertness','Separate targets   [S2]'),('UNRESOLVED','Effect beyond additivity','Sedation   [S17-S18]')]):
+  for j,(tag,claim,source) in enumerate([('OBSERVED','Greater subjective sedation','Crossover   [S4]'),('ASSOCIATED','Class-level mortality signal','Cohort   [S5]'),('PLAUSIBLE','Convergence on alertness','Distinct markers   [S2]'),('UNRESOLVED','Effect beyond additivity','Sedation   [S17-S18]')]):
    y=.675-j*.058
    rect(.075,y-.036,.85,.05,light if j<2 else '#F6F1EC')
    txt(.089,y,tag,9,teal if j<2 else rust,True);txt(.29,y,claim,10,navy,True);txt(.676,y,source,9)
-  txt(.078,.441,'Audit   /   Mixed links rechecked against STRING. Reactome IDs recovered via UniProt.',9,teal)
+  txt(.08,.441,'Sensitivity   /   Removing weak STRING links leaves the controlled comparison unchanged.',9,teal,True)
  else:
   table([['Release','Screened','Diazepam','Methadone','Cell IDs']]+[[k,f"{r['screened']:,}",r['diazepam'],r['methadone'],r['cells']] for k,r in ctx['signatures'].items()],[.09,.28,.46,.63,.81])
-  txt(.09,.49,'Signature records   /   Exact compound names within trt_cp     |     Cell IDs count matches only',9,teal)
- txt(.075,.396,p['body'],10.3,navy,False,82)
- rect(.075,.082,.85,.12,light);txt(.094,.187,'INTERPRETATION',9,teal,True);txt(.094,.161,p['limit'],10,navy,False,83)
+  txt(.09,.519,'Exact names in trt_cp    /    Cell IDs count matching contexts only.',9,teal)
+  rect(.075,.421,.85,.073,light)
+  txt(.093,.483,f"Identifier overlap   /   {lincs['overlap_old_ids']} of {lincs['profiles']} Level 5 IDs also occur in the older extracts.",10,navy,True)
+  txt(.093,.452,'Coverage and expression use overlapping records. Counts must not be added.',9,teal)
+ txt(.075,.396,p['body'],10.1 if page==13 else 10.5,navy,False,84 if page==13 else 80)
+ if page==13:
+  txt(.076,.246,p['limit'],9.4,teal,True,86)
+  table([['Review step','Problem','Change'],['Reactome','Direct request failed','Used UniProt cross-references'],['STRING','Mixed edges omitted','Checked both score thresholds'],['LINCS','Overlapping releases','Matched IDs before interpretation']], [.086,.29,.567],.031,.172,8.8)
+ else:
+  rect(.075,.082,.85,.12,light);txt(.094,.187,'LIMIT OF EVIDENCE',9,teal,True);txt(.094,.161,p['limit'],10,navy,False,83)
  finish()
 start(14,'14   SOURCES')
 txt(.075,.902,'Evidence register',24,navy,True)
