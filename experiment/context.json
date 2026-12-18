@@ -1,0 +1,92 @@
+{
+  "mouse": [
+    [
+      "Oprm1",
+      "cerebral cortex",
+      5.9494,
+      5.9217,
+      -0.0278,
+      0.6
+    ],
+    [
+      "Oprm1",
+      "hippocampus",
+      5.9525,
+      5.9836,
+      0.0312,
+      0.7
+    ],
+    [
+      "Oprm1",
+      "amygdala",
+      6.7953,
+      6.8338,
+      0.0385,
+      0.5
+    ],
+    [
+      "Gabra1",
+      "cerebral cortex",
+      14.5934,
+      14.3928,
+      -0.2005,
+      0.1
+    ],
+    [
+      "Gabra1",
+      "hippocampus",
+      13.4105,
+      13.4229,
+      0.0124,
+      0.8
+    ],
+    [
+      "Gabra1",
+      "amygdala",
+      13.2134,
+      13.1387,
+      -0.0747,
+      0.6
+    ]
+  ],
+  "human": {
+    "cerebral cortex": {
+      "GABRA1": 45.0,
+      "OPRM1": 0.1,
+      "CYP2C19": 0.0,
+      "CYP2B6": 0.0
+    },
+    "hippocampus proper": {
+      "GABRA1": 13.0,
+      "OPRM1": 0.0,
+      "CYP2C19": 0.0,
+      "CYP2B6": 0.0
+    },
+    "amygdala": {
+      "GABRA1": 9.0,
+      "OPRM1": 0.0,
+      "CYP2C19": 0.0,
+      "CYP2B6": 0.0
+    },
+    "liver": {
+      "GABRA1": 0.0,
+      "OPRM1": 0.0,
+      "CYP2C19": 1.0,
+      "CYP2B6": 95.0
+    }
+  },
+  "signatures": {
+    "GSE92742": {
+      "screened": 205034,
+      "diazepam": 19,
+      "methadone": 0,
+      "cells": 8
+    },
+    "GSE70138": {
+      "screened": 107404,
+      "diazepam": 42,
+      "methadone": 0,
+      "cells": 7
+    }
+  }
+}

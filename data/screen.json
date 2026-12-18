@@ -1,0 +1,15 @@
+{
+  "compound_rows": {
+    "GSE92742": 205034,
+    "GSE70138": 107404
+  },
+  "urls": {
+    "0": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE76nnn/GSE76700/matrix/GSE76700-GPL20775_series_matrix.txt.gz",
+    "1": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE92nnn/GSE92742/suppl/GSE92742_Broad_LINCS_sig_info.txt.gz",
+    "2": "https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5214/E-MTAB-5214-tpms.tsv",
+    "5": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE70nnn/GSE70138/suppl/GSE70138_Broad_LINCS_sig_info_2017-03-06.txt.gz",
+    "7": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE76700&targ=self&form=text&view=full",
+    "8": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL20nnn/GPL20775/soft/GPL20775_family.soft.gz",
+    "9": "https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-5214/E-MTAB-5214-configuration.xml"
+  }
+}

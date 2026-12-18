@@ -4,11 +4,15 @@ English final report in report/SafetyReview.pdf. Educational analysis of existin
 ## Replay from repository root (Python 3.14 tested)
 1. python -m pip install -r requirements.txt
 2. python experiment/analyze.py
-3. python skill/render.py
-4. python experiment/check.py
+3. python experiment/context.py
+4. For fresh authorship run python skill/write.py with UPSTAGE_API_KEY set locally or local OpenCode Upstage credentials. This calls the paid Solar Pro 4 API once. Skip only for offline rendering from archived prose.
+5. python skill/render.py
+6. python experiment/check.py
 
-These steps require no model key after installation. They recompute all six pathway comparisons and render the saved Solar prose. To author fresh prose in a separate checkout, set UPSTAGE_API_KEY locally, then run python skill/write.py followed by python skill/write.py --revise and python skill/write.py --network before step 3. These are paid API requests. Never commit credentials. Without the variable the script uses local OpenCode Upstage credentials. Model output varies. Inspect against evidence and rerun with revised skill instructions if checks fail. Do not hand-edit prose. Figures, bibliography, captions and tables are deterministic templates. Model metadata files record the base run, pages 3-4 revision and final page 3 revision. 
+Run in a clean copy. The writer reads no previous prose. Each page has Solar-authored text and deterministic graphics. Archive report/model.json and compare claims against the frozen evidence. If an interpretation changes, correct the skill and regenerate. Do not edit the prose. No individual clinical decisions.
 
+## New expression analyses | 2026-12-18
+See data/screen.json for direct URLs. The supplied CSV subsets suffice. Optional refresh in a disposable copy uses experiment/download_extra.py then experiment/extract.py (platform archive exceeds 1 GB). Check all downloads before extraction. GEO probe mapping uses the GPL20775 gene assignment field. For each region and gene enumerate all 20 splits, count absolute differences at least as large as observed. Regions from the same animals are not pooled. Raw p values, exploratory only. The Atlas matrix uses the third value of each five-number group, no across-species normalization. LINCS uses exact lowercased compound names without synonym expansion. Filtered signature counts are metadata coverage only. Screen denominators are frozen in screen.json.
 ## Evidence audit | 2026-12-17
 - S1 identity.csv is a two-row extract from the instructor INCB PubChem workbook. Original row fields refer to Yellow 65 and Green 36. Match CID and full InChIKey against pubchem.txt. Parent identities are not proof of enantiomer or formulation equivalence.
 - S2 ki.json is the ChEMBL assay subset. Molecule lookup by methadone InChIKey, target CHEMBL233. pdb.txt is the RCSB entry. GABRA1 represents a subunit, not the entire binding site.

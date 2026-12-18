@@ -1,0 +1,37 @@
+symbol,probe,sample,title,signal
+Oprm1,TC1000000039.mm.1,GSM2035906,"control cerebral cortex, replicate1 (gene-level)",6.01784
+Oprm1,TC1000000039.mm.1,GSM2035907,"control cerebral cortex, replicate2 (gene-level)",5.92381
+Oprm1,TC1000000039.mm.1,GSM2035908,"control cerebral cortex, replicate3 (gene-level)",5.9067
+Oprm1,TC1000000039.mm.1,GSM2035909,"DZP cerebral cortex, replicate1 (gene-level)",5.93648
+Oprm1,TC1000000039.mm.1,GSM2035910,"DZP cerebral cortex, replicate2 (gene-level)",5.87315
+Oprm1,TC1000000039.mm.1,GSM2035911,"DZP cerebral cortex, replicate3 (gene-level)",5.9554
+Oprm1,TC1000000039.mm.1,GSM2035912,"control hippocampus, replicate1 (gene-level)",5.88205
+Oprm1,TC1000000039.mm.1,GSM2035913,"control hippocampus, replicate2 (gene-level)",5.90821
+Oprm1,TC1000000039.mm.1,GSM2035914,"control hippocampus, replicate3 (gene-level)",6.06719
+Oprm1,TC1000000039.mm.1,GSM2035915,"DZP hippocampus, replicate1 (gene-level)",5.99963
+Oprm1,TC1000000039.mm.1,GSM2035916,"DZP hippocampus, replicate2 (gene-level)",6.02103
+Oprm1,TC1000000039.mm.1,GSM2035917,"DZP hippocampus, replicate3 (gene-level)",5.93026
+Oprm1,TC1000000039.mm.1,GSM2035918,"control amygdala, replicate1 (gene-level)",6.86324
+Oprm1,TC1000000039.mm.1,GSM2035919,"control amygdala, replicate2 (gene-level)",6.81444
+Oprm1,TC1000000039.mm.1,GSM2035920,"control amygdala, replicate3 (gene-level)",6.70828
+Oprm1,TC1000000039.mm.1,GSM2035921,"DZP amygdala, replicate1 (gene-level)",6.90245
+Oprm1,TC1000000039.mm.1,GSM2035922,"DZP amygdala, replicate2 (gene-level)",6.82028
+Oprm1,TC1000000039.mm.1,GSM2035923,"DZP amygdala, replicate3 (gene-level)",6.7788
+Gabra1,TC1100002557.mm.1,GSM2035906,"control cerebral cortex, replicate1 (gene-level)",14.5414
+Gabra1,TC1100002557.mm.1,GSM2035907,"control cerebral cortex, replicate2 (gene-level)",14.596
+Gabra1,TC1100002557.mm.1,GSM2035908,"control cerebral cortex, replicate3 (gene-level)",14.6427
+Gabra1,TC1100002557.mm.1,GSM2035909,"DZP cerebral cortex, replicate1 (gene-level)",14.4688
+Gabra1,TC1100002557.mm.1,GSM2035910,"DZP cerebral cortex, replicate2 (gene-level)",14.4552
+Gabra1,TC1100002557.mm.1,GSM2035911,"DZP cerebral cortex, replicate3 (gene-level)",14.2545
+Gabra1,TC1100002557.mm.1,GSM2035912,"control hippocampus, replicate1 (gene-level)",13.3169
+Gabra1,TC1100002557.mm.1,GSM2035913,"control hippocampus, replicate2 (gene-level)",13.4275
+Gabra1,TC1100002557.mm.1,GSM2035914,"control hippocampus, replicate3 (gene-level)",13.487
+Gabra1,TC1100002557.mm.1,GSM2035915,"DZP hippocampus, replicate1 (gene-level)",13.5118
+Gabra1,TC1100002557.mm.1,GSM2035916,"DZP hippocampus, replicate2 (gene-level)",13.3111
+Gabra1,TC1100002557.mm.1,GSM2035917,"DZP hippocampus, replicate3 (gene-level)",13.4457
+Gabra1,TC1100002557.mm.1,GSM2035918,"control amygdala, replicate1 (gene-level)",13.1443
+Gabra1,TC1100002557.mm.1,GSM2035919,"control amygdala, replicate2 (gene-level)",13.3783
+Gabra1,TC1100002557.mm.1,GSM2035920,"control amygdala, replicate3 (gene-level)",13.1177
+Gabra1,TC1100002557.mm.1,GSM2035921,"DZP amygdala, replicate1 (gene-level)",13.1191
+Gabra1,TC1100002557.mm.1,GSM2035922,"DZP amygdala, replicate2 (gene-level)",13.0684
+Gabra1,TC1100002557.mm.1,GSM2035923,"DZP amygdala, replicate3 (gene-level)",13.2287

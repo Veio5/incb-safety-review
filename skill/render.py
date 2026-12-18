@@ -24,16 +24,17 @@ def start(i,name):
  rect(.075,.94,.85,.003,teal)
  txt(.075,.973,'DATA MINING     /     INCB SAFETY REVIEW',9,teal,True)
  txt(.72,.973,name,9,teal,True)
- txt(.075,.049,'17 DEC 2026     /     HUMAN EVIDENCE                                      SOLAR PRO 4',8,navy,True)
- txt(.86,.049,f'{i:02} / 07',9,teal,True)
+ txt(.075,.049,'18 DEC 2026     /     SAFETY EVIDENCE                                      SOLAR PRO 4',8,navy,True)
+ txt(.86,.049,f'{i:02} / 10',9,teal,True)
 def finish():
  f.canvas.draw()
  for t in f.texts:
   box=t.get_window_extent().transformed(f.transFigure.inverted())
   if box.x1>.96 or box.y0<0:print('overflow',t.get_text()[:45],box)
  pdf.savefig(f);plt.close(f)
+ctx=json.load(open('experiment/context.json'))
 for i,p in enumerate(pages,1):
- start(i,['01   QUESTION','02   IDENTITY','03   NETWORK','04   OUTCOMES','05   PSYCHIATRY','06   VARIATION'][i-1])
+ start(i,['01   QUESTION','02   IDENTITY','03   NETWORK','04   OUTCOMES','05   PSYCHIATRY','06   VARIATION','07   GEO','08   ATLAS','09   LINCS'][i-1])
  txt(.075,.908,p['title'],22,navy,True,36)
  txt(.075,.802,p['lead'],12.2,teal,False,76)
  if i==1:
@@ -63,13 +64,36 @@ for i,p in enumerate(pages,1):
   for j,(n,v,l,h) in enumerate(list(csv.reader(open('data/prevalence.csv')))[1:]):
    a,b,c=map(float,[v,l,h]);ax.plot([b,c],[j,j],lw=2,color=teal);ax.scatter(a,j,s=48,color=navy,zorder=3);ax.text(c+1,j,v+'%',va='center',fontsize=9);ax.text(-1,j,n,ha='right',va='center')
   ax.set(xlim=(0,49),ylim=(4.6,-.6),yticks=[],xlabel='Current prevalence (%) with 95% confidence intervals   [S6]');ax.spines[:].set_visible(False);ax.grid(axis='x',alpha=.2)
- else:
+ elif i==6:
   table([['Marker','Contrast','Exposure finding'],['CYP2C19','Poor vs normal or rapid','Nearly 2× diazepam AUC'],['CYP2C19','Poor vs intermediate','1.46× diazepam AUC'],['CYP2B6','Reduced function','Larger effect on S than R']], [.09,.29,.62],sz=9.7)
   txt(.08,.46,'AUC = area under the concentration–time curve, normalized in the diazepam study.',9,teal)
- txt(.075,.396,p['body'],10,navy,False,82 if i==3 else 94)
+ elif i==7:
+  ax=f.add_axes([.34,.495,.54,.185])
+  for j,(gene,t,c,d,v,pval) in enumerate(ctx['mouse']):
+   ax.barh(j,v,color=teal if gene=='Gabra1' else navy,height=.55)
+   ax.text(-.24,j,gene+'   '+t,ha='right',va='center',fontsize=9)
+   ax.text(.052,j,f'{v:+.4f}    p={pval:.2f}',va='center',fontsize=9)
+  ax.axvline(0,color=navy,lw=.7)
+  ax.set(xlim=(-.23,.19),ylim=(5.6,-.6),yticks=[],xticks=[-.2,-.1,0,.1],xlabel='Mean array signal difference (diazepam minus vehicle)')
+  ax.spines[:].set_visible(False)
+  txt(.09,.432,'GSE76700   /   GPL20775     ?     Three mice per group     ?     Unadjusted permutation tests',9,teal)
+ elif i==8:
+  import numpy as np
+  genes=list(g)
+  vals=np.array([[r[k] for k in genes] for r in ctx['human'].values()])
+  ax=f.add_axes([.325,.49,.56,.17])
+  ax.imshow(np.log1p(vals),cmap='BuGn',aspect='auto')
+  ax.set(xticks=range(4),xticklabels=genes,yticks=range(4),yticklabels=list(ctx['human']))
+  ax.tick_params(length=0,pad=7,labelsize=9);ax.xaxis.tick_top();ax.spines[:].set_visible(False)
+  for (j,k),v in np.ndenumerate(vals):ax.text(k,j,f'{v:g}',ha='center',va='center',color='white' if v>=13 else navy,weight='bold')
+  txt(.09,.459,'Median TPM   /   Darker cells indicate higher expression on a log(1 + TPM) scale.',9,teal)
+ else:
+  table([['Release','Screened','Diazepam','Methadone','Cell IDs']]+[[k,f"{r['screened']:,}",r['diazepam'],r['methadone'],r['cells']] for k,r in ctx['signatures'].items()],[.09,.28,.46,.63,.81])
+  txt(.09,.49,'Signature records   /   Exact compound names within trt_cp     ?     Cell IDs count matches only',9,teal)
+ txt(.075,.396,p['body'],10,navy,False,82)
  rect(.075,.082,.85,.12,light);txt(.094,.187,'INTERPRETATION',9,teal,True);txt(.094,.161,p['limit'],9.5,navy,False,92)
  finish()
-start(7,'07   SOURCES')
+start(10,'10   SOURCES')
 txt(.075,.902,'Evidence register',24,navy,True)
 for j,(k,t) in enumerate([
 ('S1   Identity','INCB Yellow List 65, NM 002 (I), p. 5 and Green List 36, PD 006 (IV), p. 10. Course crosswalk and PubChem PUG REST, CIDs 4095 and 3016.'),
@@ -79,6 +103,9 @@ for j,(k,t) in enumerate([
 ('S5   Cohort and safety context','Best et al. (2024). BMJ Open, Table 3. doi.org/10.1136/bmjopen-2023-074668. FDA methadone label 017116s048lbl (2025), p. 8.'),
 ('S6   Mental health','Prevalence of mental disorders among people with opioid use disorder. Systematic review and meta-analysis (2022). PMID 35797876.'),
 ('S7   Pharmacogenetics','Diazepam pharmacokinetics and safety (2022), PMID 36162369. CPIC guideline for CYP2B6 genotype and methadone therapy (2024), PMID 38863207.'),
-('S8   Registry','ClinicalTrials.gov NCT04622995. Benzodiazepines in Opiate Replacement Therapy. Status and results fields retrieved 17 December 2026.')]):
- y=.831-j*.092;txt(.075,y,k,11,teal,True);txt(.075,y-.025,t,10,navy,False,93)
+('S8   Registry','ClinicalTrials.gov NCT04622995. Benzodiazepines in Opiate Replacement Therapy. Status and results fields retrieved 17 December 2026.'),
+('S9   GEO','GSE76700, GPL20775. GSM2035906 through GSM2035923. Gene-level Mouse Transcriptome Array. PMID 28596835.'),
+('S10   Expression Atlas','E-MTAB-5214, GTEx. Gene TPM file and assay-group configuration. Groups g14, g25, g6 and g27.'),
+('S11   LINCS','Broad L1000 signature metadata. GEO GSE92742 and GSE70138 (2017-03-06 file). Exact-name screen, 18 December 2026.')]):
+ y=.831-j*.069;txt(.075,y,k,11,teal,True);txt(.075,y-.021,t,9,navy,False,103)
 finish();pdf.close()
