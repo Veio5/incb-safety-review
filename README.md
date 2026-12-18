@@ -5,13 +5,68 @@ This prevention case study separates controlled human observations from populati
 
 [LINCS measured expression](data/l1000.csv) | [Matched comparisons](experiment/l1000.json) | [Literature review](data/interaction_review.csv)
 
-## Fresh reproduction for grading
-Clone this repository and enter its root. Use Python 3.14 with a local Upstage API credential (UPSTAGE_API_KEY or an existing OpenCode Upstage login). Never paste keys into chat. These commands install dependencies and request 13 paid Solar Pro 4 pages with up to three additional calls for each page that fails validation.
+## 교수님용 재현 안내 (Windows PowerShell)
 
-    python -m pip install -r requirements.txt
-    python reproduce.py
+[제출 PDF 14쪽](report/SafetyReview.pdf) · [작성 지침](skill/SKILL.md) · [재현 시험 기록](verification/clean-replay.json)
 
-The runner creates a new solar-* directory using only data, experiment scripts and skill files. It does not read the submitted PDF, archived model prose, verification folder or previous computed results. The new PDF and model receipt appear in the printed report directory. Compare findings, not exact wording. If generation fails, report the error without substituting the archived PDF.
+**준비물** — Git, Python 3.14(시험 버전 3.14.11), 인터넷 연결, Solar Pro 4 호출 권한과 잔액이 있는 [Upstage](https://console.upstage.ai/) API 키가 필요합니다. 공개 저장소는 GitHub 로그인 없이 받을 수 있습니다. 제출 PDF 열람은 무료이며 **새 보고서를 생성하면 API 비용이 발생합니다.** 본문 13쪽을 작성하며 검증에서 탈락한 페이지는 각 3회까지 추가 요청합니다.
+
+### 1. 저장소 복제와 가상환경 생성
+
+새 PowerShell 창에서 아래 블록을 순서대로 실행하세요. 가상환경의 Python을 직접 지정하므로 별도 활성화나 실행 정책 변경이 필요 없습니다.
+
+```powershell
+git clone https://github.com/Veio5/incb-safety-review.git
+Set-Location incb-safety-review
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Python 3.14.x와 `No broken requirements found.`를 확인한 뒤 진행하세요. `py`가 없다면 `python --version`이 3.14.x인지 확인하고 생성 명령을 `python -m venv .venv`로 바꾸세요.
+
+### 2. API 키 입력과 실행
+
+Upstage 콘솔에서 본인 키를 준비하세요. 아래 블록을 실행하고 입력창이 뜰 때만 키를 붙여넣으세요. 키는 화면에 표시되지 않으며 실행 후 환경 변수에서 제거됩니다. 코드, 파일, 채팅에 키를 기록하지 마세요.
+
+```powershell
+$secret = Read-Host "Upstage API key" -AsSecureString
+try {
+    if ($secret.Length -eq 0) { throw "Missing API key" }
+    $env:UPSTAGE_API_KEY = [System.Net.NetworkCredential]::new("", $secret).Password
+    .\.venv\Scripts\python.exe reproduce.py
+    if ($LASTEXITCODE -ne 0) { throw "Reproduction failed" }
+} finally {
+    Remove-Item Env:UPSTAGE_API_KEY -ErrorAction SilentlyContinue
+    $secret.Dispose()
+}
+```
+
+[실행 스크립트](reproduce.py)는 매번 새 `solar-*` 폴더에 `data/`, `experiment/*.py`, `skill/`만 복사합니다. 저장된 데이터로 분석하고 Solar Pro 4가 영문 본문을 새로 작성한 뒤 그림과 표를 넣어 PDF를 생성하고 검사합니다. 기존 보고서와 분석 결과는 생성에 사용하지 않습니다. 원본 데이터베이스를 다시 다운로드할 필요가 없습니다.
+
+### 3. 성공 여부 확인
+
+- 마지막에 **PASS 4개**와 새 PDF 경로가 출력되면 해당 경로의 파일을 여세요. 루트의 `report/SafetyReview.pdf`는 제출본입니다.
+- 새 폴더의 `report/model.json`에서 모델과 요청 기록을, `experiment/`에서 분석 결과를 확인하세요. 제출본과 재현본의 13쪽 결론을 비교하세요.
+- `Retry`는 해당 페이지를 자동으로 다시 작성하는 단계입니다. 오류로 종료되면 마지막 오류를 확인하세요. 인증 오류는 키와 모델 접근 권한을, 요청 제한 오류는 사용 한도와 잔액을 확인하세요. 재실행하면 새 호출 비용이 발생합니다.
+
+### 4. 신규 환경 재현 시험 결과
+
+[시험한 커밋 b6c0681](https://github.com/Veio5/incb-safety-review/commit/b6c06817f5de493bfb3594e05fb631e5687c89c2)에서 공개 주소로 새로 복제했습니다. 같은 Windows PC에서 uv로 Python 3.14.11과 새 가상환경을 설치하고 시스템·사용자 패키지 및 설치 캐시를 제외했습니다. 당시에는 로컬 OpenCode의 Upstage 인증을 사용했습니다. 위 안내는 처음 실행하는 분을 위해 같은 프로그램이 우선 읽는 환경 변수 방식을 사용합니다.
+
+| 확인 항목 | 시험 결과 |
+|---|---|
+| 설치 및 실행 | 의존성 충돌 없음, 종료 코드 0 |
+| Solar Pro 4 | `solar-pro4-260806`, 재작성 포함 19회, 제출본과 요청 ID 중복 없음 |
+| 분석 결과 | 핵심 파일 7개 SHA-256 전부 일치, LINCS 상관계수 중앙값 0.0992 |
+| 자동 검사 | 원자료 대조, L1000 독립 재계산, 오류 탐지 시험, PDF 검사 모두 통과 |
+| 보고서 | 두 파일 모두 14쪽, 문장과 PDF 해시는 다르며 핵심 결론은 일치 |
+
+두 보고서 모두 메타돈 유지치료 중 디아제팜군에서 위약군보다 주관적 진정 효과가 컸다고 해석했습니다. 검토한 자료에 가산 효과의 비교 기준과 불확실성 추정치가 부족해 상승작용을 확정할 수 없다는 결론도 같았습니다. [검증 기록](verification/clean-replay.json)에서 패키지 버전, 파일별 해시와 두 결론의 영문 원문을 확인할 수 있습니다.
+
+---
+
 
 ## Replay from repository root (Python 3.14 tested)
 1. python -m pip install -r requirements.txt

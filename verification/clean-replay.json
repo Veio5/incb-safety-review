@@ -1,0 +1,57 @@
+{
+  "commit": "b6c06817f5de493bfb3594e05fb631e5687c89c2",
+  "python": "3.14.11 (main, Dec 11 2026, 14:20:04) [MSC v.1944 64 bit (AMD64)]",
+  "system_packages": false,
+  "user_packages": false,
+  "packages": [
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "idna==3.22",
+    "kiwisolver==1.5.1",
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pyparsing==3.3.4",
+    "pypdf==7.4.0",
+    "python-dateutil==4.0.0",
+    "requests==2.34.2",
+    "tzdata==2026.6",
+    "urllib3==2.8.1"
+  ],
+  "pip_check": "No broken requirements found.",
+  "model": "solar-pro4-260806",
+  "fresh_calls": 19,
+  "matches": {
+    "projection.json": "a620c38b5e55902e436ead06c3ba7588a1dcec005758906653367638ed7337ff",
+    "results.csv": "bf287b1cdd44081ac9bd9e6597da548ec065207fd9ce782aa8fedfd20040f3bc",
+    "context.json": "eede388e761acddc78d3b10f131766779e2f3614583923f64191f22560971c0f",
+    "audit.json": "554f38c201300f816da021d94909b914602e9e9d3368fc87e7b7700ea5a72242",
+    "genes.json": "81b755b3ba6d4624449525d50367626a8fda0f30bff2326ac64c981714963a1b",
+    "landmarks.csv": "de97a07189e1f0a6845fe363f82bc8796c2589d27f961e5d64deeb4f8721d8e6",
+    "l1000.json": "740c87aeab9e69287adcab3031de8208d0768a7735372d3e816f6265f27035b3"
+  },
+  "submitted": {
+    "pages": 14,
+    "sha256": "86a8166fb9b37b686ace2821c2cd5d75687815a89c1372a7650ef3366d743e12",
+    "conclusion": {
+      "title": "Diazepam sedation on methadone maintenance",
+      "lead": "Diazepam increases sedation versus placebo in methadone maintenance patients.",
+      "body": "Lintzeris 2006 found greater subjective sedation with diazepam than placebo in methadone and buprenorphine outpatients, with larger peak performance effects in the methadone group [S4]. The abstract lacks a matched additive reference, so synergy cannot be inferred [S17, S18]. FDA labeling warns of risk but cautions against categorical denial of OUD treatment [S5].",
+      "limit": "Residual confounding and small samples limit causal inference about mortality and sedation."
+    }
+  },
+  "replay": {
+    "pages": 14,
+    "sha256": "05d884dfbec0ede726347374db5a6cbe211c13342650e6bc8dd5e77d907e691f",
+    "conclusion": {
+      "title": "Diazepam sedation on methadone maintenance",
+      "lead": "Diazepam increased sedation versus placebo in methadone patients.",
+      "body": "Lintzeris 2006 reported greater subjective sedation with diazepam versus placebo in methadone and buprenorphine outpatients, with larger peak performance effects in the methadone group [S4]. The FDA label warns of risk but cautions against categorical denial of opioid use disorder treatment [S5]. Synergy cannot be inferred because the reviewed records lack a matched additive sedation estimate with uncertainty [S18].",
+      "limit": "Missing additive reference prevents synergy inference from these abstracts."
+    }
+  }
+}
