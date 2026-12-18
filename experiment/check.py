@@ -1,30 +1,29 @@
-import csv,json
 from pathlib import Path
-read=lambda f:json.loads(Path(f).read_text(encoding='utf8'))
+import sys,csv,json,itertools
+sys.path.insert(0,str(Path('skill').resolve()))
+from validate import issues,load
+a=load('report/solar.json')
+assert len(a)==11
+for j,p in enumerate(a,1):
+ assert not issues(j,p),(j,issues(j,p))
+raw=load('data/string.txt')
+genes=load('experiment/genes.json')
+audit=load('experiment/audit.json')
+scores={frozenset((x['preferredName_A'],x['preferredName_B'])):x['score'] for x in raw}
 rows=list(csv.reader(open('experiment/results.csv')))[1:]
-assert len(rows)==6 and [r[4] for r in rows]==['0.273','0.0','0.0','0.0','0.0','0.3']
-assert [sum(float(e['score'])>=cut for e in read('data/string.txt')) for cut in [.4,.7]]==[4,1]
-assert read('data/nct.json')['hasResults']==False
-assert read('data/ki.json')['rows'][0]['standard_value']=='13.0'
-a=read('report/solar.json')
-import re
-def contains(page,term):
- if term[0].isdigit():
-  return float(term) in [float(n) for n in re.findall(r"(?<![A-Za-z0-9])\d+(?:\.\d+)?",str(page))]
- return term.lower() in str(page).lower()
-for i,terms in [(2,['0.273','0.300']),(3,['1.41','1.32','1.50']),(4,['36.1','29.1']),(5,['CYP2C19','CYP2B6'])]:
- assert all(contains(a[i],t) for t in terms)
-assert len(a)==9 and Path('report/SafetyReview.pdf').stat().st_size>10000
-for i,terms in [(6,['0.2005','0.1']),(7,['45','95']),(8,['19','42'])]:
- assert all(contains(a[i],t) for t in terms),i
-assert read('report/model.json')['model'].startswith('solar-pro4')
-assert rows[0][-1]=='0.401' and rows[-1][-1]=='0.929'
-assert 'sedation' in str(a[0]).lower()
-assert any(t in str(a).lower() for t in ['without established synergy','no established synergy','do not establish synerg','no proof of synergy','cannot establish synergy'])
-assert 'methadone' in str(a[8]).lower() and ('zero' in str(a[8]).lower() or contains(a[8],'0') or 'no exact' in str(a[8]).lower())
-ctx=read('experiment/context.json')
-assert ctx['mouse'][3][-2:]==[-0.2005,0.1]
-assert [r['diazepam'] for r in ctx['signatures'].values()]==[19,42]
-assert all(r['methadone']==0 for r in ctx['signatures'].values())
-assert ctx['human']['liver']['CYP2B6']==95 and ctx['human']['cerebral cortex']['GABRA1']==45
-print('PASS')
+assert len(rows)==len(list(itertools.combinations(genes,2)))
+for g,h,k,l,j,r,v in rows:
+ x,y=[set(genes[t]['kegg']) for t in (g,h)]
+ assert (int(k),int(l),float(j))==(len(x&y),len(x|y),round(len(x&y)/len(x|y),3))
+ assert set(audit['shared'].get(g+' / '+h,{}))==x&y
+ pair=frozenset([g,h])
+ assert (float(v)==scores[pair] if pair in scores else v.startswith('<'))
+ for cut,names in audit['retained'].items():
+  assert (pair in [frozenset(n.split(' / ')) for n in names])==(scores.get(pair,0)>=float(cut))
+assert load('data/nct.json')['hasResults']==False
+assert float(load('data/ki.json')['rows'][0]['standard_value'])==13
+assert load('report/model.json')['model'].startswith('solar-pro4')
+assert Path('report/SafetyReview.pdf').stat().st_size>10000
+bad=dict(a[2],body='Other pairs show Jaccard 0.0 and STRING below 0.4 or absent.')
+assert issues(3,bad)
+print('PASS: source comparisons, network regression, page constraints and model')

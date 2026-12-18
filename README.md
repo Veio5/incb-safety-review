@@ -1,8 +1,10 @@
 # Methadone, diazepam and impaired alertness
-English final report in report/SafetyReview.pdf. Educational analysis of existing human evidence. No patient-level inference or treatment instructions.
+[Final report (12 pages)](report/SafetyReview.pdf) ? [Evidence links](data/links.csv) ? [Methods and corrections](experiment/LOG.md) ? [Computed network audit](experiment/audit.json)
+
+This prevention case study separates controlled human observations from population associations, mouse experiments and expression reference data. No patient-level inference or treatment instructions.
 
 ## Fresh reproduction for grading
-Clone this repository and enter its root. Use Python 3.14 with a local Upstage API credential (UPSTAGE_API_KEY or an existing OpenCode Upstage login). Never paste keys into chat. These commands install dependencies and run one paid Solar Pro 4 generation.
+Clone this repository and enter its root. Use Python 3.14 with a local Upstage API credential (UPSTAGE_API_KEY or an existing OpenCode Upstage login). Never paste keys into chat. These commands install dependencies and run a paid Solar Pro 4 generation with up to three additional calls for each page that fails validation.
 
     python -m pip install -r requirements.txt
     python reproduce.py
@@ -13,7 +15,7 @@ The runner creates a new solar-* directory using only data, experiment scripts a
 1. python -m pip install -r requirements.txt
 2. python experiment/analyze.py
 3. python experiment/context.py
-4. For fresh authorship run python skill/write.py with UPSTAGE_API_KEY set locally or local OpenCode Upstage credentials. This calls the paid Solar Pro 4 API once. Skip only for offline rendering from archived prose.
+4. For fresh authorship run python skill/write.py with UPSTAGE_API_KEY set locally or local OpenCode Upstage credentials. This calls the paid Solar Pro 4 API and may retry individual pages. Skip only for offline rendering from archived prose.
 5. python skill/render.py
 6. python experiment/check.py
 
@@ -26,6 +28,5 @@ See data/screen.json for direct URLs. The supplied CSV subsets suffice. Optional
 - S2 ki.json is the ChEMBL assay subset. Molecule lookup by methadone InChIKey, target CHEMBL233. pdb.txt is the RCSB entry. GABRA1 represents a subunit, not the entire binding site.
 - S3 urls.json records API endpoints. Human reviewed UniProt records P*.txt supply GeneID and Reactome links. Numeric files contain KEGG pathway IDs. STRING uses symbols, organism 9606 and score >=400/1000. Missing edges are censored. No added neighbors. Reactome direct queries failed (404), so intersections refer only to cross-references. Broad pathway membership may reflect annotation density. No formal enrichment test.
 - S4-S7 evidence.txt contains manually curated study summaries and prevalence.csv contains published estimates, not synthetic individual observations. PubMed records https://pubmed.ncbi.nlm.nih.gov/16702892/ , https://pubmed.ncbi.nlm.nih.gov/35797876/ , https://pubmed.ncbi.nlm.nih.gov/36162369/ , https://pubmed.ncbi.nlm.nih.gov/38863207/ . Cohort https://doi.org/10.1136/bmjopen-2023-074668 and FDA https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/017116s048lbl.pdf . An exploratory Europe PMC request failed to return JSON. Direct record checks replaced that approach.
-- S8 trial.txt contains search hits. nct.json comes from https://clinicaltrials.gov/api/v2/studies/NCT04622995 . Completed status did not imply results. See report p.7.
+- S8 trial.txt contains search hits. nct.json comes from https://clinicaltrials.gov/api/v2/studies/NCT04622995 . Completed status did not imply results. See report p.5.
 - Optional live collection scripts fetch.py and assay.py overwrite snapshots. Use only in a disposable copy. articles.py records the unsuccessful Europe PMC attempt. Reproduction uses the frozen files.
-- Initial Solar output reversed the Jaccard ranking and later miscounted possible pairs. Explicit fractions, mixed-pair counts and thresholds were added to the skill. Review generated claims against results.csv. The prevention conclusion should remain a sedation signal with no demonstrated synergy or genotype-specific risk prediction.

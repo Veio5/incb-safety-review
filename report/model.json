@@ -1,20 +1,165 @@
 {
   "model": "solar-pro4-260806",
-  "created": 1797560570,
-  "usage": {
-    "prompt_tokens": 2365,
-    "completion_tokens": 1933,
-    "total_tokens": 4298,
-    "prompt_tokens_details": {
-      "cached_tokens": 0,
-      "audio_tokens": 0
+  "calls": [
+    {
+      "model": "solar-pro4-260806",
+      "created": 1797562948,
+      "usage": {
+        "prompt_tokens": 4052,
+        "completion_tokens": 2168,
+        "total_tokens": 6220,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "id": "7b4b0424-cd03-40d8-8959-9401d96b2046"
     },
-    "completion_tokens_details": {
-      "reasoning_tokens": 0,
-      "audio_tokens": 0,
-      "accepted_prediction_tokens": 0,
-      "rejected_prediction_tokens": 0
+    {
+      "model": "solar-pro4-260806",
+      "created": 1797562950,
+      "usage": {
+        "prompt_tokens": 4109,
+        "completion_tokens": 157,
+        "total_tokens": 4266,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "id": "bd93cd6b-706c-4734-82c6-1e975d302bfa"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "created": 1797562951,
+      "usage": {
+        "prompt_tokens": 4100,
+        "completion_tokens": 177,
+        "total_tokens": 4277,
+        "prompt_tokens_details": {
+          "cached_tokens": 2240,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "id": "ed8b8605-5b6b-4be4-a894-a3836a639dbc"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "created": 1797562954,
+      "usage": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 248,
+        "total_tokens": 4346,
+        "prompt_tokens_details": {
+          "cached_tokens": 2240,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "id": "2cec4926-3032-4b3b-8a2f-c0371e5726ac"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "created": 1797562956,
+      "usage": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 248,
+        "total_tokens": 4346,
+        "prompt_tokens_details": {
+          "cached_tokens": 2240,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "id": "26a8453b-b80c-4ecc-9cf3-70a6ce6e401e"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "created": 1797562958,
+      "usage": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 215,
+        "total_tokens": 4313,
+        "prompt_tokens_details": {
+          "cached_tokens": 2240,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "id": "74cb56d0-baa3-4d1e-8774-66e8c857291b"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "created": 1797562960,
+      "usage": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 196,
+        "total_tokens": 4294,
+        "prompt_tokens_details": {
+          "cached_tokens": 2240,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "id": "dd65710f-76a2-4e3c-9607-0ea3c4c1a981"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "created": 1797562961,
+      "usage": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 197,
+        "total_tokens": 4295,
+        "prompt_tokens_details": {
+          "cached_tokens": 2240,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "id": "63697f8a-c8e9-4994-a47c-80c8eecb12de"
     }
-  },
-  "id": "5efbe50b-9edc-4289-9d05-80dad38dd544"
+  ]
 }

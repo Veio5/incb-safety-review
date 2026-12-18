@@ -25,7 +25,7 @@ def start(i,name):
  txt(.075,.973,'DATA MINING     /     INCB SAFETY REVIEW',9,teal,True)
  txt(.72,.973,name,9,teal,True)
  txt(.075,.049,'18 DEC 2026     /     SAFETY EVIDENCE                                      SOLAR PRO 4',8,navy,True)
- txt(.86,.049,f'{i:02} / 10',9,teal,True)
+ txt(.86,.049,f'{i:02} / 12',9,teal,True)
 def finish():
  f.canvas.draw()
  for t in f.texts:
@@ -33,13 +33,31 @@ def finish():
   if box.x1>.96 or box.y0<0:print('overflow',t.get_text()[:45],box)
  pdf.savefig(f);plt.close(f)
 ctx=json.load(open('experiment/context.json'))
-for i,p in enumerate(pages,1):
- start(i,['01   QUESTION','02   IDENTITY','03   NETWORK','04   OUTCOMES','05   PSYCHIATRY','06   VARIATION','07   GEO','08   ATLAS','09   LINCS'][i-1])
+audit=json.load(open('experiment/audit.json'))
+for page,p in enumerate(pages,1):
+ i=[0,2,3,12,4,5,6,7,8,9,11][page-1]
+ name=['OVERVIEW','TARGETS','NETWORK','PATHWAYS','CLINICAL','PSYCHIATRY','VARIATION','GEO','ATLAS','LINCS','SYNTHESIS'][page-1]
+ start(page,f'{page:02}   {name}')
  txt(.075,.908,p['title'],22,navy,True,36)
  txt(.075,.802,p['lead'],12.2,teal,False,76)
- if i==1:
+ if i==0:
+  ax=f.add_axes([.07,.437,.86,.265]);ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
+  def box(x,y,t,c):
+   ax.text(x,y,t,ha='center',va='center',fontsize=9,color='white',weight='bold',bbox=dict(boxstyle='round,pad=.6',fc=c,ec='none'))
+  for x,t,u,v in [(.16,'INCB / PubChem','ChEMBL / PDB','UniProt / KEGG'),(.50,'CTD / ClinPGx','Human evidence','Trial / cohort'),(.84,'GEO / Atlas','RNA context','LINCS coverage')]:
+   ax.plot([x,x],[.34,.90],color=navy,lw=1.4,ls='-' if x<.3 else '--')
+   for y,l in [(.91,t),(.625,u),(.34,v)]:box(x,y,l,navy if y>.8 else teal)
+   ax.plot([x,.5],[.29,.095],ls='--',color=rust,lw=1.3)
+  for x,t,u in [(.16,'CID + structure','accession / GeneID'),(.50,'drug + phenotype','population / endpoint'),(.84,'species + symbol','compound name')]:
+   for y,v in [(.766,t),(.48,u)]:ax.text(x,y,v,ha='center',va='center',fontsize=8,backgroundcolor='white')
+  box(.5,.08,'Clinical question   /   impaired alertness',navy)
+  txt(.08,.423,'Solid = record linkage       Dashed = contextual comparison or interpretation',9,teal)
+ elif i==2:
+  table([['INCB source','PubChem','Evidence','Human protein'],['NM 002  /  I  /  p. 5','4095','CHEMBL5046487','OPRM1   P35372'],['PD 006  /  IV  /  p. 10','3016','PDB 6HUP','GABRA1   P14867']], [.09,.315,.49,.71])
+  for j,(n,v) in enumerate(g.items()):txt(.09+.21*j,.492,n+'\n'+v['accession']+'\nGene '+v['gid'],10,teal,True)
+ elif i==3:
   for j,cut in enumerate([.4,.7]):
-   ax=f.add_axes([.075+.437*j,.48,.41,.185])
+   ax=f.add_axes([.075+.437*j,.553,.41,.129])
    ax.set(xlim=(-.4,1.4),ylim=(-.3,1.3));ax.axis('off')
    pos=dict(zip(g,[(0,1),(1,1),(0,0),(1,0)]))
    for a,b,*_,v in rows[1:]:
@@ -49,24 +67,27 @@ for i,p in enumerate(pages,1):
    for n,(x,y) in pos.items():
     ax.text(x,y,n,color='white',ha='center',va='center',fontsize=9,weight='bold',bbox=dict(boxstyle='round,pad=.5',fc=navy if y else teal,ec='none'))
    ax.set_title('STRING   /   score >= '+str(cut),fontsize=10,color=navy)
-  txt(.08,.452,'Functional associations [S3]     /     Navy = receptor proteins     ?     Teal = metabolic enzymes',9,teal)
- elif i==2:
-  table([['INCB source','PubChem','Evidence','Human protein'],['Yellow 65  /  p. 5','4095','CHEMBL5046487','OPRM1   P35372'],['Green 36  /  p. 10','3016','PDB 6HUP','GABRA1   P14867']], [.09,.315,.49,.71])
-  for j,(n,v) in enumerate(g.items()):txt(.09+.21*j,.492,n+'\n'+v['accession']+'\nGene '+v['gid'],10,teal,True)
- elif i==3:
-  table([['Human pair','KEGG','Jaccard','Reactome','STRING']]+[[a+' / '+b,k+'/'+l,m,n,s if len(s)<7 else '---'] for a,b,k,l,m,n,s in rows[1:]],[.09,.37,.49,.62,.805],.033,sz=9.4)
-  txt(.08,.438,'KEGG shared / union     •     Reactome shared IDs     •     --- no returned edge at 0.4',9,teal)
+  for j,r in enumerate(audit['mixed']):
+   x=.08+.425*(j//2)
+   txt(x,.538-(j%2)*.041,r[0]+' / '+r[1]+'    '+(str(r[-1]) if isinstance(r[-1],float) else 'no edge returned'),9,navy,True)
+  txt(.08,.429,'Functional associations [S3]     /     Navy = receptor proteins     |     Teal = metabolic enzymes',9,teal)
+ elif i==12:
+  lines=[['Protein pair','KEGG ID','Shared map']]
+  for pair,m in audit['shared'].items():
+   for n,(code,v) in enumerate(m.items()):lines.append([pair if n==0 else '',code,v])
+  table(lines,[.088,.36,.51],.033,sz=9.1)
+  txt(.08,.439,'Jaccard = shared / union      '+ '     '.join(f'{r[0]} / {r[1]}  {r[2]}/{r[3]} = {float(r[4]):.3f}' for r in (rows[1],rows[-1])),8.6,teal,True)
  elif i==4:
   table([['Source','Comparison','Finding'],['Trial [S4]','Diazepam vs placebo','More reported sedation'],['Cohort [S5]','Any benzodiazepine vs none','HR 1.41  (1.32–1.50)'],['Registry [S8]','NCT04622995','No posted results']], [.09,.29,.67])
-  txt(.08,.461,'All-cause mortality among methadone recipients   /   hazard ratio and 95% CI',9,teal,True)
+  txt(.08,.461,'Crossover n = 8 per group     |     Cohort: all-cause mortality hazard ratio and 95% CI',9,teal,True)
  elif i==5:
   ax=f.add_axes([.29,.485,.58,.18])
   for j,(n,v,l,h) in enumerate(list(csv.reader(open('data/prevalence.csv')))[1:]):
    a,b,c=map(float,[v,l,h]);ax.plot([b,c],[j,j],lw=2,color=teal);ax.scatter(a,j,s=48,color=navy,zorder=3);ax.text(c+1,j,v+'%',va='center',fontsize=9);ax.text(-1,j,n,ha='right',va='center')
   ax.set(xlim=(0,49),ylim=(4.6,-.6),yticks=[],xlabel='Current prevalence (%) with 95% confidence intervals   [S6]');ax.spines[:].set_visible(False);ax.grid(axis='x',alpha=.2)
  elif i==6:
-  table([['Marker','Contrast','Exposure finding'],['CYP2C19','Poor vs normal or rapid','Nearly 2× diazepam AUC'],['CYP2C19','Poor vs intermediate','1.46× diazepam AUC'],['CYP2B6','Reduced function','Larger effect on S than R']], [.09,.29,.62],sz=9.7)
-  txt(.08,.46,'AUC = area under the concentration–time curve, normalized in the diazepam study.',9,teal)
+  table([['Endpoint','Population','Evidence'],['Exposure','30 volunteers','CYP2C19 differences [S7]'],['Sedation','15 volunteers','No clear group difference [S14]'],['Dosage','ClinPGx PA450401','rs3745274   /   Level 3 [S14]'],['Guidance','CPIC 2024','No genotype-based change [S7]']], [.09,.29,.56],.045,sz=9.5)
+  txt(.08,.449,'AUC = area under the concentration?time curve. Different samples for exposure and sedation.',9,teal)
  elif i==7:
   ax=f.add_axes([.34,.495,.54,.185])
   for j,(gene,t,c,d,v,pval) in enumerate(ctx['mouse']):
@@ -76,7 +97,7 @@ for i,p in enumerate(pages,1):
   ax.axvline(0,color=navy,lw=.7)
   ax.set(xlim=(-.23,.19),ylim=(5.6,-.6),yticks=[],xticks=[-.2,-.1,0,.1],xlabel='Mean array signal difference (diazepam minus vehicle)')
   ax.spines[:].set_visible(False)
-  txt(.09,.432,'GSE76700   /   GPL20775     ?     Three mice per group     ?     Unadjusted permutation tests',9,teal)
+  txt(.09,.432,'GSE76700   /   GPL20775     |     Three mice per group     |     Unadjusted permutation tests',9,teal)
  elif i==8:
   import numpy as np
   genes=list(g)
@@ -87,13 +108,19 @@ for i,p in enumerate(pages,1):
   ax.tick_params(length=0,pad=7,labelsize=9);ax.xaxis.tick_top();ax.spines[:].set_visible(False)
   for (j,k),v in np.ndenumerate(vals):ax.text(k,j,f'{v:g}',ha='center',va='center',color='white' if v>=13 else navy,weight='bold')
   txt(.09,.459,'Median TPM   /   Darker cells indicate higher expression on a log(1 + TPM) scale.',9,teal)
+ elif i==11:
+  for j,(tag,claim,source) in enumerate([('OBSERVED','Greater subjective sedation','Crossover   [S4]'),('ASSOCIATED','Class-level mortality signal','Cohort   [S5]'),('PLAUSIBLE','Convergence on alertness','Separate targets   [S2]'),('UNRESOLVED','Effect beyond additivity','Missing comparator   [S4]')]):
+   y=.675-j*.058
+   rect(.075,y-.036,.85,.05,light if j<2 else '#F6F1EC')
+   txt(.089,y,tag,9,teal if j<2 else rust,True);txt(.29,y,claim,10,navy,True);txt(.676,y,source,9)
+  txt(.078,.441,'Audit   /   Mixed links rechecked against STRING. Reactome IDs recovered via UniProt.',9,teal)
  else:
   table([['Release','Screened','Diazepam','Methadone','Cell IDs']]+[[k,f"{r['screened']:,}",r['diazepam'],r['methadone'],r['cells']] for k,r in ctx['signatures'].items()],[.09,.28,.46,.63,.81])
-  txt(.09,.49,'Signature records   /   Exact compound names within trt_cp     ?     Cell IDs count matches only',9,teal)
- txt(.075,.396,p['body'],10,navy,False,82)
- rect(.075,.082,.85,.12,light);txt(.094,.187,'INTERPRETATION',9,teal,True);txt(.094,.161,p['limit'],9.5,navy,False,92)
+  txt(.09,.49,'Signature records   /   Exact compound names within trt_cp     |     Cell IDs count matches only',9,teal)
+ txt(.075,.396,p['body'],10.3,navy,False,82)
+ rect(.075,.082,.85,.12,light);txt(.094,.187,'INTERPRETATION',9,teal,True);txt(.094,.161,p['limit'],10,navy,False,83)
  finish()
-start(10,'10   SOURCES')
+start(12,'12   SOURCES')
 txt(.075,.902,'Evidence register',24,navy,True)
 for j,(k,t) in enumerate([
 ('S1   Identity','INCB Yellow List 65, NM 002 (I), p. 5 and Green List 36, PD 006 (IV), p. 10. Course crosswalk and PubChem PUG REST, CIDs 4095 and 3016.'),
@@ -106,6 +133,10 @@ for j,(k,t) in enumerate([
 ('S8   Registry','ClinicalTrials.gov NCT04622995. Benzodiazepines in Opiate Replacement Therapy. Status and results fields retrieved 17 December 2026.'),
 ('S9   GEO','GSE76700, GPL20775. GSM2035906 through GSM2035923. Gene-level Mouse Transcriptome Array. PMID 28596835.'),
 ('S10   Expression Atlas','E-MTAB-5214, GTEx. Gene TPM file and assay-group configuration. Groups g14, g25, g6 and g27.'),
-('S11   LINCS','Broad L1000 signature metadata. GEO GSE92742 and GSE70138 (2017-03-06 file). Exact-name screen, 18 December 2026.')]):
- y=.831-j*.069;txt(.075,y,k,11,teal,True);txt(.075,y-.021,t,9,navy,False,94)
+('S11   LINCS','Broad L1000 signature metadata. GEO GSE92742 and GSE70138 (2017-03-06 file). Exact-name screen, 18 December 2026.'),
+('S12   KEGG and AOP-Wiki','KEGG human pathway list. AOP-Wiki AOP 10, seizure endpoint. Excluded as a sedation pathway.'),
+('S13   Psychiatric links','OPRM1 and opioid use disorder, PMID 32492095. Anxiety trial, PMID 6132936.'),
+('S14   Pharmacogenetics','ClinPGx PA450401 and PA165111375. Sedation by CYP2C19 genotype, PMID 18777597.'),
+('S15   CTD','Comparative Toxicogenomics Database, NC State University. D003975, 24 Nov 2026. PMIDs 15864560, 15286053 and 1201456.')]):
+ y=.835-j*.051;txt(.075,y,k,9.6,teal,True);txt(.075,y-.015,t,8.3,navy,False,102)
 finish();pdf.close()

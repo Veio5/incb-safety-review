@@ -1,0 +1,63 @@
+{
+  "shared": {
+    "OPRM1 / GABRA1": {
+      "hsa04080": "Neuroactive ligand-receptor interaction",
+      "hsa04082": "Neuroactive ligand signaling",
+      "hsa05032": "Morphine addiction"
+    },
+    "CYP2B6 / CYP2C19": {
+      "hsa00590": "Arachidonic acid metabolism",
+      "hsa00982": "Drug metabolism - cytochrome P450",
+      "hsa01100": "Metabolic pathways"
+    }
+  },
+  "retained": {
+    "0.4": [
+      "CYP2B6 / OPRM1",
+      "CYP2B6 / CYP2C19",
+      "CYP2C19 / OPRM1",
+      "GABRA1 / OPRM1"
+    ],
+    "0.7": [
+      "CYP2B6 / CYP2C19"
+    ]
+  },
+  "mixed": [
+    [
+      "OPRM1",
+      "CYP2B6",
+      0,
+      12,
+      0.0,
+      0,
+      0.491
+    ],
+    [
+      "OPRM1",
+      "CYP2C19",
+      0,
+      11,
+      0.0,
+      0,
+      0.436
+    ],
+    [
+      "GABRA1",
+      "CYP2B6",
+      0,
+      16,
+      0.0,
+      0,
+      "<0.4 or absent"
+    ],
+    [
+      "GABRA1",
+      "CYP2C19",
+      0,
+      15,
+      0.0,
+      0,
+      "<0.4 or absent"
+    ]
+  ]
+}

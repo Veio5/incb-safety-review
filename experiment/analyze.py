@@ -17,3 +17,10 @@ for a,b in itertools.combinations(genes,2):
 with open('experiment/results.csv','w',newline='') as f:
  w=csv.writer(f);w.writerow(['A','B','KEGG shared','union','Jaccard','Reactome shared','STRING']);w.writerows(rows)
 json.dump(genes,open('experiment/genes.json','w'),indent=2)
+maps=dict(list(csv.reader(open('data/maps.csv')))[1:])
+shared={}
+for a,b,*_ in rows:
+ common=set(genes[a]['kegg'])&set(genes[b]['kegg'])
+ if common:shared[a+' / '+b]={k:maps[k] for k in sorted(common)}
+audit=dict(shared=shared,retained={str(c):[a+' / '+b for (a,b),v in edges.items() if v>=c] for c in [.4,.7]},mixed=[r for r in rows if r[0].startswith(('OPRM','GABRA')) and r[1].startswith('CYP')])
+json.dump(audit,open('experiment/audit.json','w'),indent=2)

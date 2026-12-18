@@ -1,0 +1,18 @@
+source,target,join,relationship,scope,reference
+NM 002,CID 4095,CAS and InChIKey,identity,unspecified stereochemistry,S1
+PD 006,CID 3016,CAS and InChIKey,identity,parent structure,S1
+CID 4095,P35372,ChEMBL651 / 233,binding,human membrane assay,S2
+CID 3016,P14867,PDB 6HUP,complex membership,human receptor subunit,S2
+P35372,4988,UniProt GeneID,OPRM1,human,S3
+P14867,2554,UniProt GeneID,GABRA1,human,S3
+P20813,1555,UniProt GeneID,CYP2B6,human,S3
+P33261,1557,UniProt GeneID,CYP2C19,human,S3
+PA450401,P20813,rs3745274,dosage annotation,Level 3,S14
+PA165111375,P33261,CYP2C19,metabolism context,human,S14
+OPRM1,opioid use disorder,rs1799971,association,European American GWAS,S13
+diazepam,generalized anxiety disorder,PMID 6132936,study indication,48 outpatients,S13
+AOP 10,sedation,endpoint mismatch,excluded,seizure endpoint,S12
+methadone maintenance,subjective sedation,PMID 16702892,within group comparison,diazepam vs placebo,S4
+D003975,GABRA1,PMID 15864560,activity,human,S15
+D003975,CYP2C19,PMID 15286053,metabolism,human,S15
+D003975,D001008,PMID 1201456,therapeutic indication,human,S15
