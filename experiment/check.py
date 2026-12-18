@@ -6,6 +6,10 @@ a=load('report/solar.json')
 assert len(a)==13
 for j,p in enumerate(a,1):
  assert not issues(j,p),(j,issues(j,p))
+assert issues(7,dict(a[6],lead='Exposure varied, but sedation did not.'))
+assert issues(7,dict(a[6],title='Sedation was unchanged'))
+assert issues(8,dict(a[7],lead='There was no effect on expression.'))
+assert issues(10,dict(a[9],lead='LINCS signature coverage shows limited overlap with earlier metadata.'))
 raw=load('data/string.txt')
 genes=load('experiment/genes.json')
 audit=load('experiment/audit.json')

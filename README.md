@@ -7,28 +7,38 @@ This prevention case study separates controlled human observations from populati
 
 ## 교수님용 재현 안내 (Windows PowerShell)
 
-[제출 PDF 14쪽](report/SafetyReview.pdf) · [작성 지침](skill/SKILL.md) · [재현 시험 기록](verification/clean-replay.json)
+[제출 PDF 14쪽](report/SafetyReview.pdf) · [작성 지침](skill/SKILL.md) · [이전 버전 시험 기록](verification/clean-replay.json)
 
-**준비물** — Git, Python 3.14(시험 버전 3.14.11), 인터넷 연결, Solar Pro 4 호출 권한과 잔액이 있는 [Upstage](https://console.upstage.ai/) API 키가 필요합니다. 공개 저장소는 GitHub 로그인 없이 받을 수 있습니다. 제출 PDF 열람은 무료이며 **새 보고서를 생성하면 API 비용이 발생합니다.** 본문 13쪽을 작성하며 검증에서 탈락한 페이지는 각 3회까지 추가 요청합니다.
+**준비물** — Git, uv(시험 버전 0.13.15), 인터넷 연결, Solar Pro 4 호출 권한과 잔액이 있는 [Upstage](https://console.upstage.ai/) API 키가 필요합니다. 공개 저장소는 GitHub 로그인 없이 받을 수 있습니다. 제출 PDF 열람은 무료이며 **새 보고서를 생성하면 API 비용이 발생합니다.** 본문 13쪽을 작성하며 검증에서 탈락한 페이지는 각 3회까지 추가 요청합니다.
 
 ### 1. 저장소 복제와 가상환경 생성
 
-새 PowerShell 창에서 아래 블록을 순서대로 실행하세요. 가상환경의 Python을 직접 지정하므로 별도 활성화나 실행 정책 변경이 필요 없습니다.
+Windows 64비트에서 PowerShell을 열고 `git --version`, `uv --version`을 확인하세요. 없는 도구는 각각 `winget install --id Git.Git -e`, `winget install --id astral-sh.uv -e`로 설치한 뒤 PowerShell을 새로 여세요.
+
+**같은 이름의 저장소가 없는 쓰기 가능한 폴더**에서 아래 블록을 실행하세요. uv가 Python 3.14.11을 `.runtime`에 내려받고 새 `.venv`에 [고정된 패키지 17개](requirements.txt)를 설치합니다. 시스템 Python, py 런처, 가상환경 활성화가 필요 없습니다. 이후에도 같은 창에서 진행하세요.
 
 ```powershell
 git clone https://github.com/Veio5/incb-safety-review.git
+if ($LASTEXITCODE) { throw "Clone failed" }
 Set-Location incb-safety-review
-py -3.14 -m venv .venv
+$env:PYTHONPATH = $null
+$env:PYTHONHOME = $null
+$env:PYTHONNOUSERSITE = "1"
+$env:UV_PYTHON_INSTALL_DIR = Join-Path $PWD ".runtime"
+uv venv --no-cache --managed-python --python 3.14.11 .venv
+if ($LASTEXITCODE) { throw "Python setup failed" }
 .\.venv\Scripts\python.exe --version
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
+uv pip sync --link-mode=copy --no-cache --python .\.venv\Scripts\python.exe requirements.txt
+if ($LASTEXITCODE) { throw "Dependency installation failed" }
+uv pip check --python .\.venv\Scripts\python.exe
+if ($LASTEXITCODE) { throw "Dependency check failed" }
 ```
 
-Python 3.14.x와 `No broken requirements found.`를 확인한 뒤 진행하세요. `py`가 없다면 `python --version`이 3.14.x인지 확인하고 생성 명령을 `python -m venv .venv`로 바꾸세요.
+Python 3.14.11과 `All installed packages are compatible`을 확인하세요. 실패하면 다음 단계로 넘어가지 마세요.
 
-### 2. API 키 입력과 실행
+### 2. 인증 방식 하나를 선택해 한 번만 실행
 
-Upstage 콘솔에서 본인 키를 준비하세요. 아래 블록을 실행하고 입력창이 뜰 때만 키를 붙여넣으세요. 키는 화면에 표시되지 않으며 실행 후 환경 변수에서 제거됩니다. 코드, 파일, 채팅에 키를 기록하지 마세요.
+**A. 본인 API 키로 실행** — Upstage 콘솔에서 본인 키를 준비하세요. 아래 블록을 실행하고 입력창이 뜰 때만 키를 붙여넣으세요. 키는 화면에 표시되지 않으며 실행 후 환경 변수에서 제거됩니다. 코드, 파일, 채팅에 키를 기록하지 마세요.
 
 ```powershell
 $secret = Read-Host "Upstage API key" -AsSecureString
@@ -45,15 +55,22 @@ try {
 
 [실행 스크립트](reproduce.py)는 매번 새 `solar-*` 폴더에 `data/`, `experiment/*.py`, `skill/`만 복사합니다. 저장된 데이터로 분석하고 Solar Pro 4가 영문 본문을 새로 작성한 뒤 그림과 표를 넣어 PDF를 생성하고 검사합니다. 기존 보고서와 분석 결과는 생성에 사용하지 않습니다. 원본 데이터베이스를 다시 다운로드할 필요가 없습니다.
 
+**B. OpenCode에서 이미 Upstage API 키를 등록한 경우** — A를 건너뛰고 아래만 실행하세요. 프로그램은 `UPSTAGE_API_KEY` 환경 변수를 우선 확인하고, 값이 없으면 사용자 홈의 `.local/share/opencode/auth.json`에서 등록된 키를 읽습니다. 인증 파일을 저장소에 복사하지 마세요.
+
+```powershell
+.\.venv\Scripts\python.exe reproduce.py
+if ($LASTEXITCODE) { throw "Reproduction failed" }
+```
+
 ### 3. 성공 여부 확인
 
 - 마지막에 **PASS 4개**와 새 PDF 경로가 출력되면 해당 경로의 파일을 여세요. 루트의 `report/SafetyReview.pdf`는 제출본입니다.
 - 새 폴더의 `report/model.json`에서 모델과 요청 기록을, `experiment/`에서 분석 결과를 확인하세요. 제출본과 재현본의 13쪽 결론을 비교하세요.
 - `Retry`는 해당 페이지를 자동으로 다시 작성하는 단계입니다. 오류로 종료되면 마지막 오류를 확인하세요. 인증 오류는 키와 모델 접근 권한을, 요청 제한 오류는 사용 한도와 잔액을 확인하세요. 재실행하면 새 호출 비용이 발생합니다.
 
-### 4. 신규 환경 재현 시험 결과
+### 4. 이전 버전의 신규 환경 시험 기록 (현재 PDF와 구분)
 
-[시험한 커밋 b6c0681](https://github.com/Veio5/incb-safety-review/commit/b6c06817f5de493bfb3594e05fb631e5687c89c2)에서 공개 주소로 새로 복제했습니다. 같은 Windows PC에서 uv로 Python 3.14.11과 새 가상환경을 설치하고 시스템·사용자 패키지 및 설치 캐시를 제외했습니다. 당시에는 로컬 OpenCode의 Upstage 인증을 사용했습니다. 위 안내는 처음 실행하는 분을 위해 같은 프로그램이 우선 읽는 환경 변수 방식을 사용합니다.
+[시험한 커밋 b6c0681](https://github.com/Veio5/incb-safety-review/commit/b6c06817f5de493bfb3594e05fb631e5687c89c2)에서 공개 주소로 새로 복제했습니다. 같은 Windows PC에서 uv로 Python 3.14.11과 새 가상환경을 설치하고 시스템·사용자 패키지 및 설치 캐시를 제외했습니다. 당시에는 로컬 OpenCode의 Upstage 인증을 사용했습니다. 아래 수치와 해시는 해당 커밋 기준입니다.
 
 | 확인 항목 | 시험 결과 |
 |---|---|
@@ -68,7 +85,8 @@ try {
 ---
 
 
-## Replay from repository root (Python 3.14 tested)
+## Optional manual steps for maintainers (separate copy, Python 3.14)
+Skip this section after the grading run. It can overwrite the submitted files.
 1. python -m pip install -r requirements.txt
 2. python experiment/analyze.py
 3. Run python experiment/context.py and then python experiment/l1000.py

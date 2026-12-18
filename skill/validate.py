@@ -12,8 +12,24 @@ def issues(i,p):
  require(p['lead'].lower().strip('. ') not in p['body'].lower(),'Do not repeat the lead.')
  require('concentration?time' not in s and '\ufffd' not in s,'Remove corrupt characters.')
  require(not re.search(r'\b(?:proven|confirmed|established|demonstrated) synergy|\bsynergy (?:is |was |has been )?(?:proven|confirmed|established|demonstrated)|\bis proven\b|\bproves? synergy',s),'Avoid contradictory assertions about synergy.')
+ if i in (7,8):
+  require(not re.search(r'\b(?:sedation|expression|effects?|groups?) (?:did not(?! reach)|was unchanged|were identical|was identical|was unaffected|does not differ)|\bno (?:difference|effect|change)s?\b|\b(?:proved|confirmed|established) equivalence',s),'Avoid categorical null claims. Report no significant difference, even in headings.')
+ if i==7:
+  lead=p['lead'].lower()
+  require('sedation' in lead and re.search(r'no (?:statistically )?significant|not (?:statistically )?significant|nonsignificant|non-significant',lead),'Include no significant difference in sedation in the lead.')
+ if i==8:
+  require('equivalen' in s and re.search(r'cannot|does not|do not|did not|not establish',s),'Say non-significance cannot establish equivalence.')
+ if i==6:require('does not predict sedation' not in s,'Avoid categorical prediction claims. The study addressed opioid use disorder.')
+ if i==3:require('strengthens' not in s,'A lower threshold includes weaker links. Avoid claims of stronger evidence.')
+ if i==10:require('aliases were not excluded' not in s,'State that synonyms were not searched.')
+ if i==10:require('chart' not in s and 'figure' not in s,'Describe the join without referring to a chart.')
+ if i==10:require('because' not in s and 'due to' not in s,'Do not explain zero matches. Their cause is unknown.')
+ require(p['limit'].lower().strip('. ') not in p['body'].lower(),'Use a distinct caveat in limit. Do not repeat it in the body.')
  cohort=load('data/cohort.json')
  z=load('experiment/l1000.json')
+ if i==10:
+  ratio=f"{z['overlap_old_ids']} of {z['profiles']}"
+  require(ratio in re.sub(r'\s*(?:/|\bout of\b|\bof\b)\s*(?:the )?', ' of ',s.replace('sixteen','16').replace('seventeen','17')) and not re.search(r'(limited|little|low|no|minimal|small) overlap|do not overlap',s),f'Lead must state {ratio} signature IDs overlap earlier metadata.')
  allowed={1:[],2:[13],3:[.4,.7],4:[.273,.3],5:[cohort[k] for k in ('HR','low','high')],6:[],7:[1.46],8:[v for r in load('experiment/context.json')['mouse'] for v in r[4:]],9:[],10:[],11:[z['median_r'],z['mismatch_median_r']],12:[],13:[]}
  allowed[6]=[v for row in list(csv.reader(open('data/prevalence.csv')))[1:] for v in row[1:]]
  allowed[9]=[v for row in load('experiment/context.json')['human'].values() for v in row.values()]

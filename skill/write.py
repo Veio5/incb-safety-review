@@ -12,7 +12,9 @@ def generate(i):
  facts='\n'.join('[S'+n+'] '+refs['S'+n] for n in sources[i-1].split())
  data=P(files[i-1]).read_text(encoding='utf8')
  if i in (8,9):data=json.dumps(json.loads(data)['mouse' if i==8 else 'human'])
- if i==3:data=json.dumps(load('experiment/audit.json')['retained'])
+ if i==3:
+  retained=load('experiment/audit.json')['retained']
+  data='STRING retained protein pairs at two thresholds: '+str({k:len(v) if k in ('0.4','400') else v for k,v in retained.items() if k in ('0.4','0.7','400','700')})
  if i==6:facts=facts.replace('human GABRA1 activity (PMID 15864560), CYP2C19 metabolism (PMID 15286053), and ','')
  if i==6:data='Indication and outcome are different. Include both study populations.'
  if i==7:data='Separate exposure, sedation and dosing endpoints. Use ratios as times the reference, never times higher.'
@@ -21,7 +23,7 @@ def generate(i):
   z=load('experiment/l1000.json')
   data=f"{len(z['paired_time'])} pairs within screens. Median r {z['median_r']} vs {z['mismatch_median_r']} in different cells within screens. Inferred genes: {list(z['inferred_markers'])}."
  if i==10:facts=facts.split('[S16]')[0]
- if i==10:data='Most Level 5 diazepam signature identifiers already occur in the earlier metadata. We joined on sig_id. Matching records should not count twice. The table separately reports exact name searches for methadone. No exact matches, aliases not excluded.'
+ if i==10:data=f"Join field: sig_id. {load('experiment/l1000.json')['overlap_old_ids']} of {load('experiment/l1000.json')['profiles']} diazepam Level 5 IDs overlap earlier metadata. Exact methadone name matches: none. Cause unknown. Synonym coverage untested."
  if i==4:data+=P('data/maps.csv').read_text()
  if i==13:data+=P('data/interaction_review.csv').read_text()
  errors=[];records=[]

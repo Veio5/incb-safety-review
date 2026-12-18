@@ -1,3 +1,5 @@
 __pycache__/
 /solar-*/
 report/.draft*
+/.venv/
+/.runtime/

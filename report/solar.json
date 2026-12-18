@@ -2,79 +2,79 @@
   {
     "title": "Methadone, diazepam and alertness",
     "lead": "Does adding diazepam to methadone maintenance reduce alertness more than placebo?",
-    "body": "Lintzeris 2006 [S4] compared diazepam with placebo for six hours in stable outpatients on methadone or buprenorphine maintenance. Both groups reported greater subjective sedation with diazepam, and the methadone group showed larger peak performance effects. Physiological changes were minimal. This controlled crossover evidence isolates the sedation question for the methadone diazepam pair.",
-    "limit": "Maintenance group assignment was not randomized and no monotherapy factorial baseline was included."
+    "body": "Lintzeris 2006 [S4] ran a blinded randomized crossover trial in stable outpatients on methadone or buprenorphine, comparing diazepam with placebo over six hours. Both groups reported greater subjective sedation, but the methadone group showed larger peak performance effects. Physiological changes were minimal. The maintenance group was not randomized, and no monotherapy factorial baseline was tested.",
+    "limit": "The maintenance group assignment was not randomized, so group differences may reflect baseline factors rather than drug interaction."
   },
   {
     "title": "INCB and PubChem crosswalk and assay separation",
-    "lead": "The INCB and PubChem crosswalk links identifiers for methadone and diazepam.",
-    "body": "The crosswalk supplies PubChem CIDs and INCB identifiers for methadone CID 4095 and diazepam CID 3016 [S1]. ChEMBL assay CHEMBL5046487 measures human OPRM1 binding Ki 13 nM for methadone [S2]. PDB 6HUP cryo-EM shows diazepam bound to the human GABA-A receptor complex containing GABRA1 [S2]. Each drug is paired with one receptor marker and one metabolic enzyme for separate evidence [S3].",
-    "limit": "Methadone stereochemistry is unspecified in the supplied crosswalk."
+    "lead": "The INCB and PubChem crosswalk links identifiers, then separates ChEMBL binding and PDB cryo-EM complex data.",
+    "body": "The course crosswalk supplies PubChem CIDs while INCB supplies IDS, with CID 4095 for methadone and CID 3016 for diazepam matching the workbook. ChEMBL651 to CHEMBL233 reports human OPRM1 binding Ki of 13 nM from a single HEK293 membrane displacement assay, whereas PDB 6HUP cryo-EM shows diazepam bound to the human GABA-A receptor complex containing GABRA1. These are different measurements and no affinity comparison is made. Purposive selection picks one receptor marker and one metabolic enzyme per drug for direct controlled evidence, mental health relevance, and separate PK data, with methadone unspecified stereochemistry and no ranking.",
+    "limit": "No individual adverse event prediction is supported from these data."
   },
   {
-    "title": "STRING cutoffs change network strength",
-    "lead": "Two STRING thresholds alter how strongly the network supports the argument.",
-    "body": "At the 0.4 cutoff, four protein pairs meet the threshold, while only the CYP2B6 and CYP2C19 pair remains at 0.7. This shift shows that relaxing the score widens the network, whereas the stricter cutoff isolates a single connection. Clinical evidence stands apart from these network links.",
-    "limit": "Pathway overlap cannot quantify synergy between the separate receptor systems."
+    "title": "STRING network sensitivity",
+    "lead": "Threshold dependence shapes the retained protein pairs.",
+    "body": "At a 0.4 cutoff, four protein pairs remain, while only CYP2B6 and CYP2C19 persist at 0.7. The cutoff filters existing scores without changing them [S3]. This threshold dependence shows how stricter criteria narrow the network, though pathway overlap cannot quantify synergy.",
+    "limit": "A convergence on impaired alertness through separate receptor systems is a hypothesis."
   },
   {
-    "title": "KEGG overlap and AOP exclusion",
-    "lead": "Shared KEGG maps show partial overlap between methadone and diazepam panels.",
-    "body": "Jaccard overlap uses six shared KEGG maps against a union of 21, while Reactome shares two of 15. Excluding non-receptor enzymes leaves three receptor maps, which narrows broad metabolic overlap but cannot quantify synergy. The AOP seizure endpoint is excluded because the event does not match sedation, so no causal claim is made [S3] [S12].",
-    "limit": "Broad maps may lack specificity for sedation mechanisms."
+    "title": "Shared KEGG maps via Jaccard",
+    "lead": "Jaccard overlap compares Methadone and Diazepam KEGG panels.",
+    "body": "Shared KEGG maps include hsa04080, hsa04082, and hsa05032 alongside metabolic routes. Removing enzymes narrows overlap to receptor-only maps, which may lack specificity. Broad maps cannot quantify synergy. The AOP seizure endpoint is excluded because the event does not match sedation [S12]. Convergence on impaired alertness remains a hypothesis [S3].",
+    "limit": "Pathway overlap cannot quantify synergy between separate receptor systems."
   },
   {
-    "title": "Benzodiazepine coprescription and methadone",
-    "lead": "Two studies examined benzodiazepine effects in methadone maintenance.",
-    "body": "A blinded randomized crossover trial gave diazepam or placebo to stable outpatients on methadone or buprenorphine and found greater subjective sedation in both groups, with larger peak performance effects in the methadone group and minimal physiological changes [S4]. A Scottish cohort compared any prescribed benzodiazepine with methadone against methadone alone and reported higher all-cause mortality with coprescription alongside longer retention, while noting residual confounding and the absence of a diazepam-specific estimate [S5].",
+    "title": "Benzodiazepine coprescription and sedation",
+    "lead": "A crossover trial tested diazepam sedation, and a cohort compared coprescribed benzodiazepines with methadone alone.",
+    "body": "Lintzeris 2006 randomized patients within maintenance groups to diazepam or placebo for six hours and found greater subjective sedation in both groups, with larger peak performance effects in the methadone group [S4]. Best 2024 reported a Scottish cohort comparing methadone with any prescribed benzodiazepine against methadone alone, showing higher all-cause mortality (HR 1.41, 95% CI 1.32-1.50) and longer retention with coprescription, though residual confounding limits inference and no diazepam-specific estimate was available [S5].",
     "limit": "Longer retention is an association, not proof that coprescription improves outcomes."
   },
   {
-    "title": "OPRM1 association versus sedation prediction",
-    "lead": "A randomized trial in generalized anxiety differs from ECT inpatient indication evidence.",
-    "body": "The randomized trial in 48 generalized anxiety outpatients compared diazepam, bromazepam, and placebo without a methadone arm [S13]. The OPRM1 rs1799971 association with opioid use disorder was observed in 82707 European American individuals, with no evidence for sedation prediction [S13]. CTD indication evidence links diazepam to anxiety disorders through depressed ECT inpatients with anxiety ratings, not a primary generalized anxiety trial [S15]. Indication and outcome are different, so anxiety could confound observational comparisons if it also affects outcomes [S6].",
-    "limit": "Population-specific association limits generalization across diverse groups."
+    "title": "Opioid receptor variant and anxiety",
+    "lead": "The OPRM1 study did not test sedation prediction.",
+    "body": "The OPRM1 rs1799971 association with opioid use disorder [S13] differs from predicting sedation. A randomized trial in 48 generalized anxiety patients compared diazepam, bromazepam and placebo [S13]. CTD links diazepam to anxiety disorders in depressed ECT inpatients [S15]. Anxiety could confound observational comparisons by indication, since indication and outcome are distinct [S6].",
+    "limit": "Observational comparisons may reflect anxiety severity rather than drug effects."
   },
   {
-    "title": "Diazepam exposure and sedation by CYP2C19",
-    "lead": "Diazepam exposure varied across CYP2C19 groups while a different sample showed no significant sedation difference.",
-    "body": "Diazepam normalized AUC was almost twice in CYP2C19 poor metabolizers versus normal or rapid metabolizers and 1.46 times versus intermediate metabolizers [S7]. A separate study of 15 healthy Japanese volunteers found no statistically significant difference across CYP2C19 groups on diazepam sedation tests [S14]. The CYP2B6 dosage annotation [S14] addresses methadone dosing in opioid-related disorders, whereas CPIC guidance [S7] indicates reduced CYP2B6 function affects S more than R methadone exposure without supporting genotype-based prescribing changes.",
-    "limit": "No individual adverse event prediction was supported across the reviewed evidence."
+    "title": "Diazepam and methadone pharmacogenetic evidence",
+    "lead": "A separate sample showed no significant difference in sedation.",
+    "body": "In 30 healthy volunteers, diazepam normalized AUC was almost twice as high in CYP2C19 poor metabolizers compared with normal or rapid metabolizers, and 1.46 times the intermediate group [S7]. A different sample of 15 healthy Japanese volunteers found no statistically significant difference across CYP2C19 groups on diazepam sedation tests, with limited power and no individual prediction [S14]. CYP2B6 dosage annotation [S14] differs from CPIC guidance [S7], which reports reduced CYP2B6 function affects S more than R methadone exposure without supporting genotype-based prescribing changes.",
+    "limit": "Small samples limit confidence in subgroup comparisons."
   },
   {
-    "title": "Permutation tests show no significant diazepam effect",
-    "lead": "Two-sided permutation tests found no significant diazepam effects on gene expression.",
-    "body": "Within-region, two-sided permutation tests compared diazepam and vehicle groups using unadjusted exact p values [S9]. Three mice per arm were measured across cerebral cortex, hippocampus, and amygdala, so the design did not include 18 independent mice [S9]. None of the gene-by-region comparisons reached conventional significance, with p values ranging from 0.1 to 0.8 [S9]. Non-significance cannot establish equivalence between treatment conditions.",
-    "limit": "Small samples limit power to detect modest expression differences."
+    "title": "Oprm1 and Gabra1 diazepam comparisons",
+    "lead": "Diazepam did not produce significant expression changes for Oprm1 or Gabra1 across three mouse brain regions.",
+    "body": "Six comparisons tested Oprm1 and Gabra1 expression in cerebral cortex, hippocampus, and amygdala using unadjusted exact two-sided permutation tests within each region [S9]. Three mice per arm were analyzed across regions rather than eighteen independent mice [S9]. None of the comparisons reached conventional significance, with p values ranging from 0.1 to 0.8 [S9]. Non-significance cannot establish equivalence between treatment and vehicle groups.",
+    "limit": "Small within-region samples limit statistical power and cannot confirm equivalence."
   },
   {
     "title": "GABRA1 and CYP2B6 tissue expression",
-    "lead": "Median TPM values differ across cortex and liver for each gene.",
-    "body": "GABRA1 shows a median TPM of 45 in cortex and a rounded zero in liver, while CYP2B6 shows a median TPM of 95 in liver and a rounded zero in cortex [S10]. Rounded zeros do not rule out expression, because low transcript abundance can fall below the reporting threshold. Baseline RNA levels describe steady-state transcript abundance and do not show drug effects, since drug responses involve post-transcriptional and protein-level changes that are not captured by these measurements.",
-    "limit": "Tissue comparisons rely on baseline RNA and cannot reflect drug-induced changes."
+    "lead": "GABRA1 and CYP2B6 show distinct tissue expression patterns.",
+    "body": "GABRA1 median TPM reaches 45 in cortex but rounds to zero in liver [S10]. CYP2B6 median TPM reaches 95 in liver but rounds to zero in cortex [S10]. Rounded zeros do not rule out expression. Baseline RNA levels do not show drug effects because they reflect steady-state transcription before exposure.",
+    "limit": "Tissue selection may not capture all expression contexts."
   },
   {
     "title": "LINCS signature coverage",
-    "lead": "Most Level 5 signature identifiers already appear in earlier LINCS metadata.",
-    "body": "We joined the Level 5 signature table to the GSE92742 and GSE70138 metadata on sig_id, counting distinct cell IDs among matches [S11]. Most identifiers overlap older records, so matching entries should not be counted twice. The table separately reports exact case-insensitive pert_iname searches for methadone within trt_cp, and no exact matches appear. Aliases were not excluded, so the zero count may reflect naming rather than absence.",
-    "limit": "Alias mapping could reveal additional methadone matches, though this remains untested."
+    "lead": "Sixteen of seventeen diazepam Level 5 IDs overlap earlier metadata.",
+    "body": "We joined the signature table on sig_id and counted distinct cell IDs among matches. This approach avoids double counting the same signature. Exact methadone name matches returned none. The cause remains unknown, and synonym coverage is untested. These results come from LINCS GSE92742 and GSE70138 signature metadata [S11].",
+    "limit": "Database coverage does not equal biological evidence."
   },
   {
-    "title": "Same cell pairs show higher correlation",
-    "lead": "Same cell pairs show higher correlation than different cells.",
-    "body": "Six matched pairs compare the same cell at 6h and 24h within each screen, while mismatches pair different cells from the same screen. Pearson correlations of directly measured landmarks are higher for same cell pairs than for different cell pairs. Diazepam-only profiles show weak correlations, so these values do not validate joint sedation. All four study markers are inferred, and no joint profiles exist.",
-    "limit": "No independent null test confirms whether the observed differences exceed chance."
+    "title": "Same cell pairs show higher median correlation",
+    "lead": "Same cell pairs show higher median correlation than different cells within screens.",
+    "body": "Six same-cell pairs across time were contrasted with different cells within each of two screens. Median correlation was higher for same-cell pairs than for different cells within screens. Weak correlations in diazepam-only profiles do not validate joint sedation because all four study markers are inferred and no joint profiles exist. [S16]",
+    "limit": "No independent null test was performed."
   },
   {
-    "title": "Supra-additive sedation evidence remains absent",
+    "title": "Preston pupil responses and sedation benchmarks",
     "lead": "Preston reported larger pupil responses under some joint conditions.",
-    "body": "Preston observed pupil and subjective opioid responses exceeding either single condition in some comparisons [S17], but the abstract does not supply a matched supra-additivity estimate for sedation. Lintzeris 2007 reported sedation and performance changes without demonstrating supra-additive sedation in the abstract [S18]. Foucquier and Guedj 2015 note that the highest single agent and additivity are distinct benchmarks [S18]. The reviewed records lack a matched additive sedation estimate with uncertainty, so missing evidence differs from a null result.",
-    "limit": "Abstract-only scope prevents firm conclusions about additive sedation benchmarks."
+    "body": "Preston observed pupil constriction and subjective opioid ratings that exceeded either single condition in some comparisons [S17]. This pattern differs from exceeding additivity for sedation, because the highest single agent and additivity are distinct benchmarks [S18]. The abstract does not supply a matched supra-additivity estimate, and the reviewed records lack a matched additive sedation estimate with uncertainty [S18]. Plasma concentrations in a related study did not demonstrate a pharmacokinetic interaction [S17].",
+    "limit": "Abstract-only scope limits interpretation of sedation benchmarks."
   },
   {
     "title": "Diazepam sedation on methadone maintenance",
-    "lead": "Diazepam increases sedation versus placebo in methadone maintenance patients.",
-    "body": "Lintzeris 2006 found greater subjective sedation with diazepam than placebo in methadone and buprenorphine outpatients, with larger peak performance effects in the methadone group [S4]. The abstract lacks a matched additive reference, so synergy cannot be inferred [S17, S18]. FDA labeling warns of risk but cautions against categorical denial of OUD treatment [S5].",
-    "limit": "Residual confounding and small samples limit causal inference about mortality and sedation."
+    "lead": "Diazepam increases sedation on methadone maintenance versus placebo.",
+    "body": "Lintzeris 2006 [S4] found greater subjective sedation with diazepam versus placebo in methadone and buprenorphine patients, with larger peak performance effects in the methadone group. The FDA label warns of risk but cautions against categorical denial of opioid use disorder treatment [S5].",
+    "limit": "No matched additive sedation estimate with uncertainty exists in the reviewed abstracts, so synergy cannot be inferred."
   }
 ]
