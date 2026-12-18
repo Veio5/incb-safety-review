@@ -25,7 +25,7 @@ def start(i,name):
  txt(.075,.973,'DATA MINING     /     INCB SAFETY REVIEW',9,teal,True)
  txt(.72,.973,name,9,teal,True)
  txt(.075,.049,'18 DEC 2026     /     SAFETY EVIDENCE                                      SOLAR PRO 4',8,navy,True)
- txt(.86,.049,f'{i:02} / 12',9,teal,True)
+ txt(.86,.049,f'{i:02} / 14',9,teal,True)
 def finish():
  f.canvas.draw()
  for t in f.texts:
@@ -35,8 +35,8 @@ def finish():
 ctx=json.load(open('experiment/context.json'))
 audit=json.load(open('experiment/audit.json'))
 for page,p in enumerate(pages,1):
- i=[0,2,3,12,4,5,6,7,8,9,11][page-1]
- name=['OVERVIEW','TARGETS','NETWORK','PATHWAYS','CLINICAL','PSYCHIATRY','VARIATION','GEO','ATLAS','LINCS','SYNTHESIS'][page-1]
+ i=[0,2,3,12,4,5,6,7,8,9,13,14,11][page-1]
+ name=['OVERVIEW','TARGETS','NETWORK','PATHWAYS','CLINICAL','PSYCHIATRY','VARIATION','GEO','ATLAS','COVERAGE','L1000','INTERACTION','SYNTHESIS'][page-1]
  start(page,f'{page:02}   {name}')
  txt(.075,.908,p['title'],22,navy,True,36)
  txt(.075,.802,p['lead'],12.2,teal,False,76)
@@ -44,7 +44,7 @@ for page,p in enumerate(pages,1):
   ax=f.add_axes([.07,.437,.86,.265]);ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
   def box(x,y,t,c):
    ax.text(x,y,t,ha='center',va='center',fontsize=9,color='white',weight='bold',bbox=dict(boxstyle='round,pad=.6',fc=c,ec='none'))
-  for x,t,u,v in [(.16,'INCB / PubChem','ChEMBL / PDB','UniProt / KEGG'),(.50,'CTD / ClinPGx','Human evidence','Trial / cohort'),(.84,'GEO / Atlas','RNA context','LINCS coverage')]:
+  for x,t,u,v in [(.16,'INCB / PubChem','ChEMBL / PDB','UniProt / KEGG'),(.50,'CTD / ClinPGx','Human evidence','Trial / cohort'),(.84,'GEO / Atlas','RNA context','LINCS MODZ')]:
    ax.plot([x,x],[.34,.90],color=navy,lw=1.4,ls='-' if x<.3 else '--')
    for y,l in [(.91,t),(.625,u),(.34,v)]:box(x,y,l,navy if y>.8 else teal)
    ax.plot([x,.5],[.29,.095],ls='--',color=rust,lw=1.3)
@@ -108,8 +108,33 @@ for page,p in enumerate(pages,1):
   ax.tick_params(length=0,pad=7,labelsize=9);ax.xaxis.tick_top();ax.spines[:].set_visible(False)
   for (j,k),v in np.ndenumerate(vals):ax.text(k,j,f'{v:g}',ha='center',va='center',color='white' if v>=13 else navy,weight='bold')
   txt(.09,.459,'Median TPM   /   Darker cells indicate higher expression on a log(1 + TPM) scale.',9,teal)
+ elif i==13:
+  import numpy as np
+  z=json.load(open('experiment/l1000.json'))
+  pairs=z['paired_time']
+  ax=f.add_axes([.175,.488,.30,.174])
+  ax.barh(range(len(pairs)),[r['r'] for r in pairs],color=teal,height=.62)
+  ax.axvline(z['median_r'],ls='--',color=rust,lw=1)
+  for j,r in enumerate(pairs):ax.text(r['r']+.013,j,f"{r['r']:.3f}",va='center',fontsize=8)
+  ax.set(yticks=range(len(pairs)),yticklabels=[r['cell'] for r in pairs],xlim=(0,.65),ylim=(5.6,-.6))
+  ax.set_title('6 h vs 24 h   /   Pearson r',fontsize=10,weight='bold')
+  ax.spines[:].set_visible(False);ax.tick_params(labelsize=8,length=0)
+  matrix=list(csv.reader(open('data/l1000.csv')))[1:]
+  lm=[r for r in matrix if r[2]=='landmark']
+  values=np.array([r[3:] for r in lm],float)
+  pick=np.argsort(-np.median(abs(values),axis=1))[:6]
+  ax=f.add_axes([.623,.488,.29,.174])
+  ax.imshow(values[pick],cmap='BrBG',aspect='auto',vmin=-3,vmax=3)
+  ax.set(yticks=range(6),yticklabels=[lm[k][1] for k in pick],xticks=[0,4,8,12,16],xticklabels=[1,5,9,13,17])
+  ax.tick_params(length=0,labelsize=8);ax.spines[:].set_visible(False)
+  ax.set_title('MODZ   /   signature index',fontsize=10,weight='bold')
+  txt(.08,.455,'Dashed line = paired median. Heatmap shows the six highest median absolute scores across',9,teal)
+  txt(.08,.438,'17 profiles in source order. Brown = negative, teal = positive. Color scale clipped at ±3.',9,teal)
+ elif i==14:
+  table([['Study','Outcome','What the comparison supports'],['Preston 1984','Pupil / opioid ratings','Above either in some tests'],['Preston 1986','Plasma levels','No clear kinetic interaction'],['Lintzeris 2006','Reported sedation','Increase vs placebo on maintenance'],['Lintzeris 2007','Sedation / performance','No additive estimate in abstract']], [.087,.293,.54],.045,sz=9.1)
+  txt(.08,.454,'Decision rule   /   Compare the same endpoint against an explicit additive expectation.',9,teal,True)
  elif i==11:
-  for j,(tag,claim,source) in enumerate([('OBSERVED','Greater subjective sedation','Crossover   [S4]'),('ASSOCIATED','Class-level mortality signal','Cohort   [S5]'),('PLAUSIBLE','Convergence on alertness','Separate targets   [S2]'),('UNRESOLVED','Effect beyond additivity','Missing comparator   [S4]')]):
+  for j,(tag,claim,source) in enumerate([('OBSERVED','Greater subjective sedation','Crossover   [S4]'),('ASSOCIATED','Class-level mortality signal','Cohort   [S5]'),('PLAUSIBLE','Convergence on alertness','Separate targets   [S2]'),('UNRESOLVED','Effect beyond additivity','Sedation   [S17-S18]')]):
    y=.675-j*.058
    rect(.075,y-.036,.85,.05,light if j<2 else '#F6F1EC')
    txt(.089,y,tag,9,teal if j<2 else rust,True);txt(.29,y,claim,10,navy,True);txt(.676,y,source,9)
@@ -120,7 +145,7 @@ for page,p in enumerate(pages,1):
  txt(.075,.396,p['body'],10.3,navy,False,82)
  rect(.075,.082,.85,.12,light);txt(.094,.187,'INTERPRETATION',9,teal,True);txt(.094,.161,p['limit'],10,navy,False,83)
  finish()
-start(12,'12   SOURCES')
+start(14,'14   SOURCES')
 txt(.075,.902,'Evidence register',24,navy,True)
 for j,(k,t) in enumerate([
 ('S1   Identity','INCB Yellow List 65, NM 002 (I), p. 5 and Green List 36, PD 006 (IV), p. 10. Course crosswalk and PubChem PUG REST, CIDs 4095 and 3016.'),
@@ -137,6 +162,10 @@ for j,(k,t) in enumerate([
 ('S12   KEGG and AOP-Wiki','KEGG human pathway list. AOP-Wiki AOP 10, seizure endpoint. Excluded as a sedation pathway.'),
 ('S13   Psychiatric links','OPRM1 and opioid use disorder, PMID 32492095. Anxiety trial, PMID 6132936.'),
 ('S14   Pharmacogenetics','ClinPGx PA450401 and PA165111375. Sedation by CYP2C19 genotype, PMID 18777597.'),
-('S15   CTD','Comparative Toxicogenomics Database, NC State University. D003975, 24 Nov 2026. PMIDs 15864560, 15286053 and 1201456.')]):
- y=.835-j*.051;txt(.075,y,k,9.6,teal,True);txt(.075,y-.015,t,8.3,navy,False,102)
+('S15   CTD','Comparative Toxicogenomics Database, NC State University. D003975, 24 Nov 2026. PMIDs 15864560, 15286053 and 1201456.'),
+('S16   Expression','Broad LINCS2020 beta trt_cp, Level 5 MODZ. BRD-K16508793. Matrix identifiers and metadata in data/l1000_source.json.'),
+('S17   Comparator evidence','Preston et al. (1984), PMID 6478738. Plasma study (1986), PMID 3096681.'),
+('S18   Interpretation','Lintzeris et al. (2007), PMID 17624687. Foucquier and Guedj (2015), PMID 26171228. Abstract-level evidence review.')]):
+ y=.82-(j%9)*.082;x=.075+.435*(j//9)
+ txt(x,y,k,9.4,teal,True);txt(x,y-.017,t,8.1,navy,False,54)
 finish();pdf.close()

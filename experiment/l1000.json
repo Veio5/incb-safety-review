@@ -1,0 +1,59 @@
+{
+  "profiles": 17,
+  "cells": 9,
+  "landmarks": 978,
+  "paired_time": [
+    {
+      "cell": "HA1E",
+      "plate": "CPC001",
+      "r": 0.1,
+      "sign_agreement": 0.5,
+      "nonzero": 976
+    },
+    {
+      "cell": "HCC515",
+      "plate": "CPC001",
+      "r": 0.0985,
+      "sign_agreement": 0.5883,
+      "nonzero": 974
+    },
+    {
+      "cell": "A549",
+      "plate": "CPC011",
+      "r": 0.0116,
+      "sign_agreement": 0.523,
+      "nonzero": 977
+    },
+    {
+      "cell": "MCF7",
+      "plate": "CPC011",
+      "r": 0.0829,
+      "sign_agreement": 0.5508,
+      "nonzero": 975
+    },
+    {
+      "cell": "PC3",
+      "plate": "CPC011",
+      "r": 0.1491,
+      "sign_agreement": 0.5517,
+      "nonzero": 977
+    },
+    {
+      "cell": "VCAP",
+      "plate": "CPC011",
+      "r": 0.4988,
+      "sign_agreement": 0.7178,
+      "nonzero": 978
+    }
+  ],
+  "median_r": 0.0992,
+  "mismatch_n": 14,
+  "mismatch_median_r": 0.0589,
+  "inferred_markers": {
+    "CYP2B6": "inferred",
+    "CYP2C19": "inferred",
+    "GABRA1": "best inferred",
+    "OPRM1": "inferred"
+  },
+  "overlap_old_ids": 16
+}

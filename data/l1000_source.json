@@ -1,0 +1,157 @@
+{
+  "matrix": "https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/level5/level5_beta_trt_cp_n720216x12328.gctx",
+  "etag": "\"d342ab7f3fa6ece699099bc2d8fc94b8-2118\"",
+  "shape": [
+    720216,
+    12328
+  ],
+  "metadata": [
+    "https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/compoundinfo_beta.txt",
+    "https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/cellinfo_beta.txt",
+    "https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/geneinfo_beta.txt"
+  ],
+  "name_or_parent_key": {
+    "methadone": [],
+    "diazepam": [
+      "BRD-K16508793"
+    ]
+  },
+  "selected": [
+    {
+      "index": 50728,
+      "signature": "CPC001_HA1E_24H:BRD-K16508793-001-01-8:10",
+      "plate": "CPC001",
+      "cell": "HA1E",
+      "hours": 24,
+      "lineage": "kidney"
+    },
+    {
+      "index": 51092,
+      "signature": "CPC001_HA1E_6H:BRD-K16508793-001-01-8:10",
+      "plate": "CPC001",
+      "cell": "HA1E",
+      "hours": 6,
+      "lineage": "kidney"
+    },
+    {
+      "index": 51454,
+      "signature": "CPC001_HCC515_24H:BRD-K16508793-001-01-8:10",
+      "plate": "CPC001",
+      "cell": "HCC515",
+      "hours": 24,
+      "lineage": "lung"
+    },
+    {
+      "index": 51818,
+      "signature": "CPC001_HCC515_6H:BRD-K16508793-001-01-8:10",
+      "plate": "CPC001",
+      "cell": "HCC515",
+      "hours": 6,
+      "lineage": "lung"
+    },
+    {
+      "index": 52546,
+      "signature": "CPC001_PC3_6H:BRD-K16508793-001-01-8:10",
+      "plate": "CPC001",
+      "cell": "PC3",
+      "hours": 6,
+      "lineage": "prostate"
+    },
+    {
+      "index": 109365,
+      "signature": "CPC011_A375_6H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "A375",
+      "hours": 6,
+      "lineage": "skin"
+    },
+    {
+      "index": 109721,
+      "signature": "CPC011_A549_24H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "A549",
+      "hours": 24,
+      "lineage": "lung"
+    },
+    {
+      "index": 110074,
+      "signature": "CPC011_A549_6H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "A549",
+      "hours": 6,
+      "lineage": "lung"
+    },
+    {
+      "index": 110429,
+      "signature": "CPC011_HA1E_6H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "HA1E",
+      "hours": 6,
+      "lineage": "kidney"
+    },
+    {
+      "index": 110784,
+      "signature": "CPC011_HT29_6H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "HT29",
+      "hours": 6,
+      "lineage": "large_intestine"
+    },
+    {
+      "index": 111140,
+      "signature": "CPC011_MCF7_24H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "MCF7",
+      "hours": 24,
+      "lineage": "breast"
+    },
+    {
+      "index": 111495,
+      "signature": "CPC011_MCF7_6H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "MCF7",
+      "hours": 6,
+      "lineage": "breast"
+    },
+    {
+      "index": 111851,
+      "signature": "CPC011_PC3_24H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "PC3",
+      "hours": 24,
+      "lineage": "prostate"
+    },
+    {
+      "index": 112207,
+      "signature": "CPC011_PC3_6H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "PC3",
+      "hours": 6,
+      "lineage": "prostate"
+    },
+    {
+      "index": 112562,
+      "signature": "CPC011_VCAP_24H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "VCAP",
+      "hours": 24,
+      "lineage": "prostate"
+    },
+    {
+      "index": 112913,
+      "signature": "CPC011_VCAP_6H:BRD-K16508793-001-03-4:10",
+      "plate": "CPC011",
+      "cell": "VCAP",
+      "hours": 6,
+      "lineage": "prostate"
+    },
+    {
+      "index": 411404,
+      "signature": "PAC004_U2OS_6H:BRD-K16508793-001-01-8:10",
+      "plate": "PAC004",
+      "cell": "U2OS",
+      "hours": 6,
+      "lineage": "bone"
+    }
+  ]
+}

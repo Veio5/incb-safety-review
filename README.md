@@ -1,7 +1,9 @@
 # Methadone, diazepam and impaired alertness
-[Final report (12 pages)](report/SafetyReview.pdf) ? [Evidence links](data/links.csv) ? [Methods and corrections](experiment/LOG.md) ? [Computed network audit](experiment/audit.json)
+[Final report (14 pages)](report/SafetyReview.pdf) ? [Evidence links](data/links.csv) ? [Methods and corrections](experiment/LOG.md) ? [Computed network audit](experiment/audit.json)
 
 This prevention case study separates controlled human observations from population associations, mouse experiments and expression reference data. No patient-level inference or treatment instructions.
+
+[LINCS measured expression](data/l1000.csv) | [Matched comparisons](experiment/l1000.json) | [Literature review](data/interaction_review.csv)
 
 ## Fresh reproduction for grading
 Clone this repository and enter its root. Use Python 3.14 with a local Upstage API credential (UPSTAGE_API_KEY or an existing OpenCode Upstage login). Never paste keys into chat. These commands install dependencies and run a paid Solar Pro 4 generation with up to three additional calls for each page that fails validation.
@@ -14,7 +16,7 @@ The runner creates a new solar-* directory using only data, experiment scripts a
 ## Replay from repository root (Python 3.14 tested)
 1. python -m pip install -r requirements.txt
 2. python experiment/analyze.py
-3. python experiment/context.py
+3. Run python experiment/context.py and then python experiment/l1000.py
 4. For fresh authorship run python skill/write.py with UPSTAGE_API_KEY set locally or local OpenCode Upstage credentials. This calls the paid Solar Pro 4 API and may retry individual pages. Skip only for offline rendering from archived prose.
 5. python skill/render.py
 6. python experiment/check.py
