@@ -1,6 +1,14 @@
 # Methadone, diazepam and impaired alertness
 English final report in report/SafetyReview.pdf. Educational analysis of existing human evidence. No patient-level inference or treatment instructions.
 
+## Fresh reproduction for grading
+Clone this repository and enter its root. Use Python 3.14 with a local Upstage API credential (UPSTAGE_API_KEY or an existing OpenCode Upstage login). Never paste keys into chat. These commands install dependencies and run one paid Solar Pro 4 generation.
+
+    python -m pip install -r requirements.txt
+    python reproduce.py
+
+The runner creates a new solar-* directory using only data, experiment scripts and skill files. It does not read the submitted PDF, archived model prose, verification folder or previous computed results. The new PDF and model receipt appear in the printed report directory. Compare findings, not exact wording. If generation fails, report the error without substituting the archived PDF.
+
 ## Replay from repository root (Python 3.14 tested)
 1. python -m pip install -r requirements.txt
 2. python experiment/analyze.py
